@@ -6,7 +6,7 @@
     <title>Yousef Esmaeili</title>
     <meta
       name="description"
-      content="Yousef Esmaeili - Geospatial Data Scientist specializing in trajectory modeling and spatial AI."
+      content="Yousef Esmaeili — Geospatial Data Scientist specializing in trajectory modeling and spatial AI."
     />
     <meta name="theme-color" id="themeColorMeta" content="#ffffff" />
 
@@ -224,6 +224,15 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+      }
+      .avatar-dark {
+        display: none;
+      }
+      html[data-theme="dark"] .avatar-light {
+        display: none;
+      }
+      html[data-theme="dark"] .avatar-dark {
+        display: block;
       }
       header h1 {
         font-family: var(--font-serif);
@@ -531,12 +540,23 @@
     <div class="wrapper">
       <header>
         <div class="avatar">
-          <img src="assets/yousef.png" alt="Yousef Esmaeili" />
+          <img
+            src="assets/yousef2.png"
+            alt="Yousef Esmaeili"
+            class="avatar-light"
+          />
+          <img
+            src="assets/yousef1.png"
+            alt="Yousef Esmaeili"
+            class="avatar-dark"
+          />
         </div>
         <h1>Yousef Esmaeili</h1>
         <div class="role">Geospatial Data Scientist</div>
         <div class="affil">
-          <a href="https://nit.ac.ir/en">Babol Noshirvani University</a>
+          <a href="https://nit.ac.ir/en"
+            >Babol Noshirvani University</a
+          >
         </div>
         <div class="email">yousefes@stu.nit.ac.ir</div>
         <div class="socials">
