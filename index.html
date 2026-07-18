@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yousef Esmaeili</title>
+    <meta
+      name="description"
+      content="Yousef Esmaeili - Geospatial Data Scientist specializing in trajectory modeling and spatial AI."
+    />
+    <meta name="theme-color" id="themeColorMeta" content="#ffffff" />
+
+    <!-- Resolve theme before first paint to avoid a flash of the wrong theme -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem("theme");
+        var theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("themeColorMeta");
+        if (meta)
+          meta.setAttribute(
+            "content",
+            theme === "dark" ? "#14181a" : "#ffffff",
+          );
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #1a1a1a;
+        --text-muted: #5b5b5b;
+        --border: #e5e3df;
+        --accent: #b1531e;
+        --accent-soft: #f6ece2;
+        --shadow: rgba(20, 20, 20, 0.08);
+        --font-body: "Inter", sans-serif;
+        --font-serif: "Source Serif 4", Georgia, serif;
+      }
+      html[data-theme="dark"] {
+        --bg: #14181a;
+        --text: #ececea;
+        --text-muted: #9a9d9c;
+        --border: #2c3134;
+        --accent: #e5804a;
+        --accent-soft: #2b2019;
+        --shadow: rgba(0, 0, 0, 0.4);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease;
+        position: relative;
+      }
+
+      /* ---------- ambient glow ---------- */
+      .glow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          color-mix(in srgb, var(--accent) 18%, transparent) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.3s ease;
+        opacity: 0;
+      }
+      .glow.active {
+        opacity: 1;
+      }
+      @media (hover: none) {
+        .glow {
+          display: none;
+        }
+      }
+
+      /* ---------- reveal-on-scroll ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .wrapper {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 64px 24px 80px;
+      }
+
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--text);
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease;
+        z-index: 10;
+      }
+      .theme-toggle:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px) rotate(12deg);
+      }
+      .theme-toggle svg {
+        width: 16px;
+        height: 16px;
+        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .theme-toggle .sun {
+        display: none;
+      }
+      html[data-theme="dark"] .theme-toggle .moon {
+        display: none;
+      }
+      html[data-theme="dark"] .theme-toggle .sun {
+        display: block;
+      }
+
+      /* ---------- header ---------- */
+      header {
+        text-align: center;
+        margin-bottom: 56px;
+        animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .avatar {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 0 auto 20px;
+        border: 1px solid var(--border);
+        transition:
+          transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.4s ease;
+      }
+      .avatar:hover {
+        transform: scale(1.2) rotate(-2deg);
+        box-shadow: 0 16px 36px -12px var(--shadow);
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      header h1 {
+        font-family: var(--font-serif);
+        font-size: 30px;
+        font-weight: 600;
+        margin: 0 0 6px;
+        background: linear-gradient(
+          100deg,
+          var(--text) 40%,
+          var(--accent) 60%,
+          var(--text) 80%
+        );
+        background-size: 250% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: sheen 5s ease-in-out infinite;
+      }
+      @keyframes sheen {
+        0% {
+          background-position: 0% 0;
+        }
+        50% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: 0% 0;
+        }
+      }
+      .role {
+        font-size: 15.5px;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+      }
+      .affil {
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+      .email {
+        font-family: monospace;
+        font-size: 13.5px;
+        color: var(--text-muted);
+      }
+      .socials {
+        margin-top: 16px;
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+      }
+      .socials a {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        transition:
+          border-color 0.2s ease,
+          color 0.2s ease,
+          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .socials a:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        text-decoration: none;
+        transform: translateY(-3px) scale(1.08);
+      }
+      .socials svg {
+        width: 16px;
+        height: 16px;
+      }
+      .cv-btn {
+        font-family: monospace;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-decoration: none !important;
+      }
+
+      /* ---------- sections ---------- */
+      section {
+        margin-bottom: 44px;
+      }
+      h2 {
+        font-family: var(--font-serif);
+        font-size: 20px;
+        font-weight: 600;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 8px;
+        margin: 0 0 18px;
+        position: relative;
+      }
+      h2::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        height: 2px;
+        width: 0;
+        background: var(--accent);
+        transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.in h2::after {
+        width: 46px;
+      }
+      section p {
+        margin: 0 0 14px;
+        color: var(--text);
+      }
+      #about p {
+        text-align: justify;
+        text-justify: inter-word;
+      }
+      section p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* ---------- education / experience ---------- */
+      .entry {
+        margin-bottom: 18px;
+      }
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+      .entry-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .entry-title {
+        font-weight: 600;
+        font-size: 15.5px;
+      }
+      .entry-date {
+        font-size: 13px;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+      .entry-org {
+        font-size: 14.5px;
+        color: var(--text-muted);
+        margin-top: 1px;
+      }
+      .entry-desc {
+        font-size: 14.5px;
+        color: var(--text-muted);
+        margin-top: 6px;
+      }
+
+      /* ---------- projects ---------- */
+      .proj {
+        margin-bottom: 16px;
+      }
+      .proj:last-child {
+        margin-bottom: 0;
+      }
+      .proj-title {
+        font-weight: 600;
+        font-size: 15.5px;
+      }
+      .proj-title .links {
+        font-weight: 400;
+        font-size: 13px;
+        margin-left: 8px;
+      }
+      .proj-desc {
+        font-size: 14.5px;
+        color: var(--text-muted);
+        margin: 3px 0 4px;
+      }
+      .tags {
+        font-size: 12.5px;
+        color: var(--accent);
+        font-family: monospace;
+      }
+
+      /* ---------- publications ---------- */
+      .entry,
+      .proj {
+        padding: 10px 12px;
+        margin-left: -12px;
+        margin-right: -12px;
+        border-radius: 8px;
+        transition:
+          background 0.2s ease,
+          transform 0.25s ease;
+      }
+      .entry:hover,
+      .proj:hover {
+        background: var(--accent-soft);
+        transform: translateX(4px);
+      }
+
+      .pub {
+        display: flex;
+        gap: 14px;
+        padding: 14px 12px;
+        margin: 0 -12px;
+        border-bottom: 1px solid var(--border);
+        border-radius: 8px;
+        transition:
+          background 0.2s ease,
+          transform 0.25s ease;
+      }
+      .pub:hover {
+        background: var(--accent-soft);
+        transform: translateX(4px);
+      }
+      .pub:first-child {
+        padding-top: 0;
+      }
+      .pub:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .pub-badge {
+        flex-shrink: 0;
+        font-size: 11px;
+        font-family: monospace;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 5px;
+        padding: 3px 7px;
+        height: fit-content;
+        white-space: nowrap;
+      }
+      .pub-title {
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 1.4;
+      }
+      .pub-authors {
+        font-size: 13.5px;
+        color: var(--text-muted);
+        margin-top: 3px;
+      }
+      .pub-authors strong {
+        color: var(--text);
+      }
+      .pub-venue {
+        font-size: 13px;
+        font-style: italic;
+        color: var(--text-muted);
+      }
+      .pub-links {
+        font-size: 12.5px;
+        margin-top: 4px;
+      }
+
+      /* ---------- toolkit ---------- */
+      .toolkit-row {
+        margin-bottom: 10px;
+        font-size: 14.5px;
+      }
+      .toolkit-row:last-child {
+        margin-bottom: 0;
+      }
+      .toolkit-label {
+        font-weight: 600;
+        margin-right: 6px;
+      }
+
+      footer {
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow" id="glow" aria-hidden="true"></div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <svg
+        class="moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg>
+      <svg
+        class="sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+        />
+      </svg>
+    </button>
+    <div class="wrapper">
+      <header>
+        <div class="avatar">
+          <img src="assets/yousef.png" alt="Yousef Esmaeili" />
+        </div>
+        <h1>Yousef Esmaeili</h1>
+        <div class="role">Geospatial Data Scientist</div>
+        <div class="affil">
+          <a href="https://nit.ac.ir/en">Babol Noshirvani University</a>
+        </div>
+        <div class="email">yousefes@stu.nit.ac.ir</div>
+        <div class="socials">
+          <a
+            href="https://scholar.google.com/citations?user=mWDkFcAAAAAJ&hl=en"
+            aria-label="Google Scholar"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.024 14.978 9.5 12 9.5c-2.977 0-5.548 1.524-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/Yousefess"
+            aria-label="GitHub"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.089-.744.084-.729.084-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/yousef-esmaeili/"
+            aria-label="LinkedIn"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.554V9h3.565v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.268V1.729C24 .774 23.2 0 22.222 0h.003z"
+              />
+            </svg>
+          </a>
+          <a
+            href="assets/Yousef%20Esmaeili.pdf"
+            aria-label="Download CV"
+            class="cv-btn"
+            download
+            >CV</a
+          >
+        </div>
+      </header>
+
+      <section id="about" class="reveal">
+        <h2>About Me</h2>
+        <p>
+          My path started in <strong>Surveying Engineering</strong>, where I
+          learned to measure and model the physical world with precision. That
+          foundation pulled me toward a Master's in
+          <strong>Geospatial Information Science (GIS)</strong>, and from there
+          into a research focus at the intersection of spatial data and machine
+          learning: <strong>trajectory modeling</strong>.
+        </p>
+        <p>
+          I work on predicting and planning the paths of moving objects — ships
+          navigating open water, cyclists moving through city networks, and
+          pedestrians crossing urban space — using sequence models like LSTM and
+          GRU, attention-based architectures including Transformers and
+          FlashAttention, CNNs for spatial feature extraction, and graph-based
+          reinforcement learning (GraphPPO) for path planning.
+        </p>
+        <p>
+          Open to research collaborations, academic opportunities, and roles in
+          geospatial data science.
+        </p>
+      </section>
+
+      <section id="education" class="reveal">
+        <h2>Education</h2>
+        <div class="entry">
+          <div class="entry-top">
+            <div class="entry-title">
+              M.Sc. Geospatial Information Science (GIS)
+            </div>
+            <div class="entry-date">2023 – 2025</div>
+          </div>
+          <div class="entry-org">
+            Babol Noshirvani University · Department of Geomatics
+          </div>
+          <div class="entry-desc">
+            Thesis: Spatio-temporal Ship Trajectory Modeling using Neural
+            Networks and Marine Environmental Data
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-top">
+            <div class="entry-title">B.Sc. Surveying Engineering</div>
+            <div class="entry-date">2019 – 2023</div>
+          </div>
+          <div class="entry-org">
+            Babol Noshirvani University · Department of Geomatics
+          </div>
+          <div class="entry-desc">
+            Thesis: Examining and modeling the trajectories of moving objects
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="reveal">
+        <h2>Experience</h2>
+        <!-- EDIT: replace with your real roles, organizations, and dates -->
+        <div class="entry">
+          <div class="entry-top">
+            <div class="entry-title">
+              Geospatial Data Scientist / Researcher
+            </div>
+            <div class="entry-date">Present</div>
+          </div>
+          <div class="entry-org">Organization Name</div>
+          <div class="entry-desc">
+            Developing trajectory prediction and path planning models for
+            maritime and urban mobility applications using deep learning and
+            graph-based reinforcement learning.
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-top">
+            <div class="entry-title">Research Assistant</div>
+            <div class="entry-date">— Add dates —</div>
+          </div>
+          <div class="entry-org">University / Lab Name</div>
+          <div class="entry-desc">
+            Contributed to research on pedestrian trajectory analysis and urban
+            attractiveness area detection using spatial clustering and deep
+            sequence models.
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="reveal">
+        <h2>Selected Projects</h2>
+        <!-- EDIT: replace # with your real repo / paper URLs -->
+        <div class="proj">
+          <div class="proj-title">
+            Ship Trajectory Prediction
+            <span class="links"
+              >[<a href="#">code</a>] [<a href="#">paper</a>]</span
+            >
+          </div>
+          <div class="proj-desc">
+            Deep sequence models trained on AIS trajectory data to forecast
+            vessel positions and headings, capturing long-range dependencies in
+            maritime movement patterns.
+          </div>
+          <div class="tags">LSTM · GRU · Transformer · Attention</div>
+        </div>
+        <div class="proj">
+          <div class="proj-title">
+            Ship Path Planning
+            <span class="links"
+              >[<a href="#">code</a>] [<a href="#">paper</a>]</span
+            >
+          </div>
+          <div class="proj-desc">
+            Graph-based reinforcement learning approach for optimal maritime
+            route planning, balancing efficiency with collision avoidance.
+          </div>
+          <div class="tags">GraphPPO · CNN · Attention</div>
+        </div>
+        <div class="proj">
+          <div class="proj-title">
+            Bicycle Trajectory Analysis
+            <span class="links"
+              >[<a href="#">code</a>] [<a href="#">paper</a>]</span
+            >
+          </div>
+          <div class="proj-desc">
+            Analysis of large-scale cycling GPS trajectories to uncover route
+            preferences, speed profiles, and network usage patterns.
+          </div>
+          <div class="tags">CNN · LSTM · Spatial Clustering</div>
+        </div>
+        <div class="proj">
+          <div class="proj-title">
+            Pedestrian Trajectory &amp; Attractiveness Areas
+            <span class="links"
+              >[<a href="#">code</a>] [<a href="#">paper</a>]</span
+            >
+          </div>
+          <div class="proj-desc">
+            Modeling pedestrian trajectories to identify urban "attractiveness
+            areas" using dwell-time and flow-density signals.
+          </div>
+          <div class="tags">Transformer · FlashAttention · CNN</div>
+        </div>
+      </section>
+
+      <section id="publications" class="reveal">
+        <h2>Publications</h2>
+        <div class="pub">
+          <div class="pub-badge">2026</div>
+          <div>
+            <div class="pub-title">
+              Context-aware vessel trajectory prediction using FlashAttention
+              and maritime spatial features
+            </div>
+            <div class="pub-authors">
+              <strong>Yousef Esmaeili</strong>, Hamid Motieyan, Reza Dezvareh
+            </div>
+            <div class="pub-venue">Ocean Engineering</div>
+            <div class="pub-links">
+              <a
+                href="https://doi.org/10.1016/j.oceaneng.2025.123711"
+                target="_blank"
+                rel="noopener"
+                >DOI</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="pub-badge">2025</div>
+          <div>
+            <div class="pub-title">
+              From Paths to Places: Analyzing Pedestrian Trajectories and Built
+              Environment Factors for Walkability and Attractive Area Detection
+            </div>
+            <div class="pub-authors">
+              Hamid Motieyan, <strong>Yousef Esmaeili</strong>
+            </div>
+            <div class="pub-venue">Spatial Information Research</div>
+            <div class="pub-links">
+              <a
+                href="https://doi.org/10.1007/s41324-025-00660-x"
+                target="_blank"
+                rel="noopener"
+                >DOI</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="pub-badge">2024</div>
+          <div>
+            <div class="pub-title">
+              Investigating Individual and Mixed of Urban Land Use on Bicycle
+              Transportation using Spatial Computing [In Persian]
+            </div>
+            <div class="pub-authors">
+              <strong>Yousef Esmaeili</strong>, Hamid Motieyan
+            </div>
+            <div class="pub-venue">
+              Scientific-Research Quarterly of Geographical Data (SEPEHR)
+            </div>
+            <div class="pub-links">
+              <a
+                href="https://doi.org/10.22131/sepehr.2024.2032133.3081"
+                target="_blank"
+                rel="noopener"
+                >DOI</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="toolkit" class="reveal">
+        <h2>Toolkit</h2>
+        <div class="toolkit-row">
+          <span class="toolkit-label">AI &amp; ML:</span>Transformer,
+          FlashAttention, CNN, LSTM, GRU, GraphPPO, Reinforcement Learning
+        </div>
+        <div class="toolkit-row">
+          <span class="toolkit-label">GIS &amp; Spatial:</span>QGIS, ArcGIS,
+          PostGIS, GDAL, AIS Data, Spatial Clustering
+        </div>
+        <div class="toolkit-row">
+          <span class="toolkit-label">Programming:</span>Python, PyTorch, SQL,
+          NumPy/Pandas, Geopandas
+        </div>
+      </section>
+
+      <footer>
+        <p>© <span id="year"></span> Yousef Esmaeili</p>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const themeToggle = document.getElementById("themeToggle");
+      themeToggle.addEventListener("click", () => {
+        const root = document.documentElement;
+        const next =
+          root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+        const meta = document.getElementById("themeColorMeta");
+        if (meta)
+          meta.setAttribute("content", next === "dark" ? "#14181a" : "#ffffff");
+      });
+
+      // ---- Scroll reveal ----
+      const revealEls = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+      revealEls.forEach((el) => io.observe(el));
+
+      // ---- Cursor glow (mouse users only) ----
+      const glow = document.getElementById("glow");
+      if (window.matchMedia("(hover: hover)").matches) {
+        window.addEventListener("mousemove", (e) => {
+          glow.style.left = e.clientX + "px";
+          glow.style.top = e.clientY + "px";
+          glow.classList.add("active");
+        });
+        window.addEventListener("mouseleave", () =>
+          glow.classList.remove("active"),
+        );
+      }
+    </script>
+  </body>
+</html>
