@@ -3,29 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yousef Esmaeili</title>
+    <title>Yousef Esmaeili · Geospatial Data Scientist</title>
     <meta
       name="description"
       content="Yousef Esmaeili — Geospatial Data Scientist specializing in trajectory modeling and spatial AI."
     />
-    <meta name="theme-color" id="themeColorMeta" content="#ffffff" />
+    <meta name="theme-color" id="themeColorMeta" content="#070B10" />
 
-    <!-- Resolve theme before first paint to avoid a flash of the wrong theme -->
     <script>
       (function () {
-        var saved = localStorage.getItem("theme");
-        var theme =
+        const saved = localStorage.getItem("theme");
+        const theme =
           saved === "light" || saved === "dark"
             ? saved
             : window.matchMedia("(prefers-color-scheme: dark)").matches
               ? "dark"
-              : "light";
+              : "dark";
         document.documentElement.setAttribute("data-theme", theme);
-        var meta = document.getElementById("themeColorMeta");
+        const meta = document.getElementById("themeColorMeta");
         if (meta)
           meta.setAttribute(
             "content",
-            theme === "dark" ? "#14181a" : "#ffffff",
+            theme === "dark" ? "#070B10" : "#F8F9F7",
           );
       })();
     </script>
@@ -33,33 +32,56 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Ubuntu:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
 
     <style>
+      /* ----- CSS Variables ----- */
       :root {
-        --bg: #ffffff;
-        --text: #1a1a1a;
-        --text-muted: #5b5b5b;
-        --border: #e5e3df;
-        --accent: #b1531e;
-        --accent-soft: #f6ece2;
-        --shadow: rgba(20, 20, 20, 0.08);
-        --font-body: "Inter", sans-serif;
-        --font-serif: "Source Serif 4", Georgia, serif;
+        --bg: #f8f9f7;
+        --bg-soft: #edefeb;
+        --bg-hero: #070b10;
+        --text: #111827;
+        --text-muted: #6b7280;
+        --text-hero: #f5f7fa;
+        --text-hero-muted: #a7afbc;
+        --border: #e5e7eb;
+        --border-hero: rgba(255, 255, 255, 0.06);
+        --accent: #d97706;
+        --accent-hero: #d97706;
+        --accent-2: #14b8a6;
+        --accent-soft: #fef3c7;
+        --shadow: rgba(0, 0, 0, 0.06);
+        --shadow-lg: rgba(0, 0, 0, 0.1);
+        --radius: 14px;
+        --radius-lg: 20px;
+        --font-body:
+          "Ubuntu", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+        --font-mono: "JetBrains Mono", "Ubuntu Mono", ui-monospace, monospace;
+        --max-width: 1240px;
+        --header-height: 72px;
+        --transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       }
       html[data-theme="dark"] {
-        --bg: #14181a;
-        --text: #ececea;
-        --text-muted: #9a9d9c;
-        --border: #2c3134;
-        --accent: #e5804a;
-        --accent-soft: #2b2019;
-        --shadow: rgba(0, 0, 0, 0.4);
+        --bg: #0f1318;
+        --bg-soft: #1a2027;
+        --text: #f5f7fa;
+        --text-muted: #9aa3b0;
+        --border: #283035;
+        --accent-soft: #2d2416;
+        --shadow: rgba(0, 0, 0, 0.5);
+        --shadow-lg: rgba(0, 0, 0, 0.6);
       }
-      * {
+
+      /* ----- Reset & Base ----- */
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
+        margin: 0;
+        padding: 0;
       }
       html {
         scroll-behavior: smooth;
@@ -70,36 +92,68 @@
         }
         * {
           animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
           transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
         }
       }
       body {
-        margin: 0;
         background: var(--bg);
         color: var(--text);
         font-family: var(--font-body);
         font-size: 16px;
         line-height: 1.65;
         -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
         transition:
-          background 0.25s ease,
-          color 0.25s ease;
-        position: relative;
+          background 0.4s ease,
+          color 0.4s ease;
+        overflow-x: hidden;
+        padding-top: var(--header-height);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      ::selection {
+        background: var(--accent);
+        color: #fff;
       }
 
-      /* ---------- ambient glow ---------- */
-      .glow {
+      /* ----- Scroll progress ----- */
+      .scroll-progress {
         position: fixed;
         top: 0;
         left: 0;
-        width: 340px;
-        height: 340px;
+        height: 2px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent-hero), var(--accent-2));
+        z-index: 1000;
+        transition: width 0.1s ease-out;
+        box-shadow: 0 0 12px var(--accent-hero);
+      }
+
+      /* ----- Cursor glow ----- */
+      .glow {
+        position: fixed;
+        width: 360px;
+        height: 360px;
         border-radius: 50%;
         background: radial-gradient(
           circle,
-          color-mix(in srgb, var(--accent) 18%, transparent) 0%,
+          color-mix(in srgb, var(--accent-hero) 12%, transparent) 0%,
           transparent 70%
         );
         pointer-events: none;
@@ -117,454 +171,2351 @@
         }
       }
 
-      /* ---------- reveal-on-scroll ---------- */
+      /* ----- Reveal ----- */
       .reveal {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translateY(28px);
         transition:
-          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+          opacity 0.7s var(--transition),
+          transform 0.7s var(--transition);
       }
       .reveal.in {
         opacity: 1;
         transform: translateY(0);
       }
+      .reveal-d1 {
+        transition-delay: 0.06s;
+      }
+      .reveal-d2 {
+        transition-delay: 0.12s;
+      }
+      .reveal-d3 {
+        transition-delay: 0.18s;
+      }
+      .reveal-d4 {
+        transition-delay: 0.24s;
+      }
 
-      a {
-        color: var(--accent);
+      /* ===== STICKY HEADER (نام و تخصص) ===== */
+      .sticky-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 450;
+        background: rgba(7, 11, 16, 0.85);
+        backdrop-filter: blur(14px) saturate(1.2);
+        -webkit-backdrop-filter: blur(14px) saturate(1.2);
+        border-bottom: 1px solid var(--border-hero);
+        transition: all 0.3s ease;
+        padding: 8px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: var(--header-height);
+      }
+      html[data-theme="light"] .sticky-header {
+        background: rgba(248, 249, 247, 0.88);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .header-inner {
+        max-width: var(--max-width);
+        width: 100%;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      .header-name {
+        font-family: var(--font-serif);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--text-hero);
+        transition: color 0.3s ease;
+      }
+      html[data-theme="light"] .header-name {
+        color: var(--text);
+      }
+      .header-title {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-hero-muted);
+        transition: color 0.3s ease;
+      }
+      html[data-theme="light"] .header-title {
+        color: var(--text-muted);
+      }
+
+      @media (max-width: 640px) {
+        .sticky-header {
+          padding: 6px 16px;
+          height: 60px;
+        }
+        .header-name {
+          font-size: 15px;
+        }
+        .header-title {
+          font-size: 9px;
+        }
+        :root {
+          --header-height: 60px;
+        }
+        body {
+          padding-top: var(--header-height);
+        }
+      }
+
+      /* ===== NAVIGATION (center, macOS style) ===== */
+      .navbar {
+        position: fixed;
+        top: calc(var(--header-height) + 8px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 500;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 12px;
+        background: rgba(7, 11, 16, 0.78);
+        backdrop-filter: blur(18px) saturate(1.3);
+        -webkit-backdrop-filter: blur(18px) saturate(1.3);
+        border: 1px solid var(--border-hero);
+        border-radius: 100px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        transition: all 0.3s ease;
+      }
+      html[data-theme="light"] .navbar {
+        background: rgba(248, 249, 247, 0.82);
+        border-color: rgba(0, 0, 0, 0.06);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      }
+      .navbar.scrolled {
+        top: calc(var(--header-height) + 4px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      }
+      html[data-theme="light"] .navbar.scrolled {
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+      .nav-link {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-hero-muted);
+        padding: 6px 14px;
+        border-radius: 100px;
+        transition: all 0.15s ease;
+        text-decoration: none;
+        letter-spacing: 0.01em;
+        background: none !important;
+        white-space: nowrap;
+      }
+      .nav-link:hover {
+        color: var(--text-hero);
+        background: rgba(255, 255, 255, 0.08) !important;
+        text-decoration: none;
+      }
+      html[data-theme="light"] .nav-link {
+        color: var(--text-muted);
+      }
+      html[data-theme="light"] .nav-link:hover {
+        color: var(--text);
+        background: rgba(0, 0, 0, 0.05) !important;
+      }
+
+      /* Social dropdown – click to toggle */
+      .nav-dropdown {
+        position: relative;
+        display: inline-block;
+      }
+      .nav-dropdown .dropbtn {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-hero-muted);
+        padding: 6px 14px;
+        border-radius: 100px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: var(--font-body);
+        transition: all 0.15s ease;
+      }
+      .nav-dropdown .dropbtn:hover {
+        color: var(--text-hero);
+        background: rgba(255, 255, 255, 0.08);
+      }
+      html[data-theme="light"] .nav-dropdown .dropbtn {
+        color: var(--text-muted);
+      }
+      html[data-theme="light"] .nav-dropdown .dropbtn:hover {
+        color: var(--text);
+        background: rgba(0, 0, 0, 0.05);
+      }
+      .nav-dropdown .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 38px;
+        left: 0;
+        min-width: 160px;
+        background: var(--bg);
+        backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-lg);
+        padding: 6px 0;
+        z-index: 600;
+        opacity: 0;
+        transform: translateY(4px);
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+      }
+      html[data-theme="dark"] .nav-dropdown .dropdown-content {
+        background: #1a2027;
+      }
+      .nav-dropdown .dropdown-content.open {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .nav-dropdown .dropdown-content a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px;
+        font-size: 13px;
+        color: var(--text);
+        text-decoration: none;
+        transition: background 0.15s ease;
+      }
+      .nav-dropdown .dropdown-content a:hover {
+        background: var(--accent-soft);
+        text-decoration: none;
+      }
+      .nav-dropdown .dropdown-content a svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+      }
+
+      .nav-cta {
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        padding: 5px 16px !important;
+        border-radius: 100px !important;
+        border: 1px solid var(--accent-hero) !important;
+        color: var(--accent-hero) !important;
+        background: transparent !important;
+        transition: all 0.25s ease !important;
+        letter-spacing: 0.02em !important;
+        margin-left: 4px;
+      }
+      .nav-cta:hover {
+        background: var(--accent-hero) !important;
+        color: #fff !important;
+        transform: translateY(-1px) !important;
+        text-decoration: none !important;
+      }
+      html[data-theme="light"] .nav-cta {
+        border-color: var(--accent) !important;
+        color: var(--accent) !important;
+      }
+      html[data-theme="light"] .nav-cta:hover {
+        background: var(--accent) !important;
+        color: #fff !important;
+      }
+
+      .nav-theme-toggle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-hero-muted);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s ease;
+        flex-shrink: 0;
+        margin-left: 2px;
+      }
+      .nav-theme-toggle:hover {
+        background: rgba(255, 255, 255, 0.14);
+        color: var(--text-hero);
+        transform: rotate(180deg);
+      }
+      html[data-theme="light"] .nav-theme-toggle {
+        background: rgba(0, 0, 0, 0.05);
+        color: var(--text-muted);
+      }
+      html[data-theme="light"] .nav-theme-toggle:hover {
+        background: rgba(0, 0, 0, 0.1);
+        color: var(--text);
+      }
+      .nav-theme-toggle svg {
+        width: 15px;
+        height: 15px;
+      }
+      .nav-theme-toggle .sun {
+        display: none;
+      }
+      html[data-theme="dark"] .nav-theme-toggle .moon {
+        display: none;
+      }
+      html[data-theme="dark"] .nav-theme-toggle .sun {
+        display: block;
+      }
+
+      .nav-hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px 6px;
+        margin-left: 4px;
+      }
+      .nav-hamburger span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: var(--text-hero-muted);
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+      html[data-theme="light"] .nav-hamburger span {
+        background: var(--text-muted);
+      }
+      .nav-hamburger.open span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+      }
+      .nav-hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .nav-hamburger.open span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      /* mobile menu */
+      .nav-mobile {
+        display: none;
+        position: fixed;
+        top: calc(var(--header-height) + 56px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 32px);
+        max-width: 400px;
+        background: rgba(7, 11, 16, 0.94);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--border-hero);
+        border-radius: var(--radius-lg);
+        padding: 18px 20px;
+        z-index: 499;
+        flex-direction: column;
+        gap: 4px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      html[data-theme="light"] .nav-mobile {
+        background: rgba(248, 249, 247, 0.95);
+        border-color: rgba(0, 0, 0, 0.06);
+      }
+      .nav-mobile.open {
+        display: flex;
+      }
+      .nav-mobile a {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--text-hero-muted);
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--border-hero);
         text-decoration: none;
         transition: color 0.2s ease;
       }
-      a:hover {
-        text-decoration: underline;
+      .nav-mobile a:hover {
+        color: var(--text-hero);
+        text-decoration: none;
       }
-      a:focus-visible,
-      button:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-        border-radius: 4px;
+      html[data-theme="light"] .nav-mobile a {
+        color: var(--text-muted);
+        border-bottom-color: rgba(0, 0, 0, 0.05);
+      }
+      html[data-theme="light"] .nav-mobile a:hover {
+        color: var(--text);
+      }
+      .nav-mobile .nav-cta {
+        border: 1px solid var(--accent-hero) !important;
+        color: var(--accent-hero) !important;
+        text-align: center;
+        margin-top: 4px;
+        padding: 10px !important;
+        border-radius: 100px !important;
+        background: transparent !important;
+      }
+      html[data-theme="light"] .nav-mobile .nav-cta {
+        border-color: var(--accent) !important;
+        color: var(--accent) !important;
+      }
+      .nav-mobile .nav-dropdown-mobile {
+        display: flex !important;
+        flex-direction: column;
+        gap: 4px;
+        border-bottom: 1px solid var(--border-hero);
+        padding: 8px 0;
+      }
+      .nav-mobile .nav-dropdown-mobile a {
+        border-bottom: none;
+        padding: 6px 8px 6px 16px;
+        font-size: 14px;
       }
 
-      .wrapper {
-        max-width: 700px;
-        margin: 0 auto;
-        padding: 64px 24px 80px;
+      @media (max-width: 820px) {
+        .navbar {
+          top: calc(var(--header-height) + 4px);
+          padding: 4px 10px;
+          gap: 2px;
+        }
+        .nav-link:not(.nav-cta) {
+          display: none;
+        }
+        .nav-dropdown {
+          display: none;
+        }
+        .nav-hamburger {
+          display: flex;
+        }
+        .nav-cta {
+          display: none !important;
+        }
+        .nav-mobile .nav-cta {
+          display: block !important;
+        }
+        .nav-mobile .nav-dropdown-mobile {
+          display: flex !important;
+        }
+      }
+      @media (max-width: 480px) {
+        .navbar {
+          top: calc(var(--header-height) + 2px);
+          padding: 4px 8px;
+        }
+        .nav-theme-toggle {
+          width: 28px;
+          height: 28px;
+        }
+        .nav-theme-toggle svg {
+          width: 13px;
+          height: 13px;
+        }
       }
 
-      .theme-toggle {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        border: 1px solid var(--border);
-        background: var(--bg);
+      /* ===== HERO ===== */
+      .hero {
+        position: relative;
+        min-height: 78vh;
+        min-height: 78dvh;
+        background: var(--bg-hero);
         display: flex;
         align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        color: var(--text);
-        transition:
-          border-color 0.2s ease,
-          transform 0.2s ease;
-        z-index: 10;
+        padding: 16px 28px 48px;
+        overflow: hidden;
+        isolation: isolate;
+        transition: background 0.5s ease;
       }
-      .theme-toggle:hover {
-        border-color: var(--accent);
-        transform: translateY(-1px) rotate(12deg);
+      html[data-theme="light"] .hero {
+        background: var(--bg);
       }
-      .theme-toggle svg {
-        width: 16px;
-        height: 16px;
-        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      .hero-canvas-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
       }
-      .theme-toggle .sun {
-        display: none;
-      }
-      html[data-theme="dark"] .theme-toggle .moon {
-        display: none;
-      }
-      html[data-theme="dark"] .theme-toggle .sun {
+      .hero-canvas-wrap canvas {
+        width: 100%;
+        height: 100%;
         display: block;
       }
+      html[data-theme="light"] .hero-canvas-wrap canvas {
+        opacity: 0.5;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: var(--max-width);
+        width: 100%;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 48px 60px;
+        align-items: center;
+      }
+      @media (max-width: 820px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 24px;
+          text-align: center;
+        }
+      }
 
-      /* ---------- header ---------- */
-      header {
-        text-align: center;
-        margin-bottom: 56px;
-        animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
       }
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(18px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
+      @media (max-width: 820px) {
+        .hero-left {
+          align-items: center;
         }
       }
-      .avatar {
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
+      .hero-portrait {
+        width: 100%;
+        max-width: 240px;
+        aspect-ratio: 3/4;
+        border-radius: var(--radius-lg);
         overflow: hidden;
-        margin: 0 auto 20px;
-        border: 1px solid var(--border);
+        border: 1px solid var(--border-hero);
+        background: var(--bg-hero);
+        box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.5);
         transition:
-          transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.4s var(--transition),
           box-shadow 0.4s ease;
       }
-      .avatar:hover {
-        transform: scale(1.2) rotate(-2deg);
-        box-shadow: 0 16px 36px -12px var(--shadow);
+      html[data-theme="light"] .hero-portrait {
+        border-color: rgba(0, 0, 0, 0.08);
+        box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.12);
       }
-      .avatar img {
+      .hero-portrait:hover {
+        transform: scale(1.02) rotate(-0.8deg);
+        box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.6);
+      }
+      .hero-portrait img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-      }
-      .avatar-dark {
-        display: none;
-      }
-      html[data-theme="dark"] .avatar-light {
-        display: none;
-      }
-      html[data-theme="dark"] .avatar-dark {
         display: block;
       }
-      header h1 {
-        font-family: var(--font-serif);
-        font-size: 30px;
-        font-weight: 600;
-        margin: 0 0 6px;
-        background: linear-gradient(
-          100deg,
-          var(--text) 40%,
-          var(--accent) 60%,
-          var(--text) 80%
-        );
-        background-size: 250% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: sheen 5s ease-in-out infinite;
+      .hero-portrait .dark-img {
+        display: none;
       }
-      @keyframes sheen {
-        0% {
-          background-position: 0% 0;
-        }
-        50% {
-          background-position: 100% 0;
-        }
-        100% {
-          background-position: 0% 0;
-        }
+      html[data-theme="dark"] .hero-portrait .light-img {
+        display: none;
       }
-      .role {
-        font-size: 15.5px;
-        color: var(--text-muted);
-        margin-bottom: 2px;
-      }
-      .affil {
-        font-size: 15px;
-        margin-bottom: 2px;
-      }
-      .email {
-        font-family: monospace;
-        font-size: 13.5px;
-        color: var(--text-muted);
-      }
-      .socials {
-        margin-top: 16px;
-        display: flex;
-        justify-content: center;
-        gap: 16px;
-      }
-      .socials a {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        border: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--text-muted);
-        transition:
-          border-color 0.2s ease,
-          color 0.2s ease,
-          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
-      .socials a:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-        text-decoration: none;
-        transform: translateY(-3px) scale(1.08);
-      }
-      .socials svg {
-        width: 16px;
-        height: 16px;
-      }
-      .cv-btn {
-        font-family: monospace;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        text-decoration: none !important;
+      html[data-theme="dark"] .hero-portrait .dark-img {
+        display: block;
       }
 
-      /* ---------- sections ---------- */
-      section {
-        margin-bottom: 44px;
+      .hero-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 13px;
+        color: var(--text-hero-muted);
       }
-      h2 {
-        font-family: var(--font-serif);
-        font-size: 20px;
+      html[data-theme="light"] .hero-meta {
+        color: var(--text-muted);
+      }
+      .hero-meta-location {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .hero-meta-location svg {
+        width: 14px;
+        height: 14px;
+        color: var(--accent-hero);
+        flex-shrink: 0;
+      }
+      html[data-theme="light"] .hero-meta-location svg {
+        color: var(--accent);
+      }
+      .hero-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-hero-muted);
+        margin-top: 2px;
+      }
+      html[data-theme="light"] .hero-status {
+        color: var(--text-muted);
+      }
+      .hero-status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #14b8a6;
+        display: inline-block;
+        animation: pulse-dot 2s ease-in-out infinite;
+        flex-shrink: 0;
+      }
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.85);
+        }
+      }
+
+      .hero-right {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      @media (max-width: 820px) {
+        .hero-right {
+          align-items: center;
+          text-align: center;
+        }
+      }
+      .hero-eyebrow {
+        font-size: 11px;
         font-weight: 600;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 8px;
-        margin: 0 0 18px;
-        position: relative;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-hero);
+        margin-bottom: 2px;
       }
-      h2::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -1px;
-        height: 2px;
-        width: 0;
-        background: var(--accent);
-        transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      html[data-theme="light"] .hero-eyebrow {
+        color: var(--accent);
       }
-      .reveal.in h2::after {
-        width: 46px;
+      .hero-headline {
+        font-family: var(--font-serif);
+        font-size: clamp(2.4rem, 5vw, 4.2rem);
+        font-weight: 700;
+        line-height: 1.08;
+        color: var(--text-hero);
+        letter-spacing: -0.02em;
       }
-      section p {
-        margin: 0 0 14px;
+      html[data-theme="light"] .hero-headline {
         color: var(--text);
       }
-      #about p {
+      .hero-headline .hl-accent {
+        color: var(--accent-hero);
+        font-style: italic;
+        font-weight: 600;
+      }
+      html[data-theme="light"] .hero-headline .hl-accent {
+        color: var(--accent);
+      }
+      .hero-desc {
+        font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+        color: var(--text-hero-muted);
+        max-width: 540px;
+        line-height: 1.7;
+        margin-top: 2px;
         text-align: justify;
         text-justify: inter-word;
       }
-      section p:last-child {
-        margin-bottom: 0;
+      html[data-theme="light"] .hero-desc {
+        color: var(--text-muted);
+      }
+      @media (max-width: 820px) {
+        .hero-desc {
+          max-width: 100%;
+          text-align: center;
+        }
+      }
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 4px;
+      }
+      @media (max-width: 820px) {
+        .hero-ctas {
+          justify-content: center;
+        }
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 26px;
+        border-radius: 100px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s var(--transition);
+        letter-spacing: 0.01em;
+      }
+      .btn:hover {
+        text-decoration: none;
+        transform: translateY(-3px);
+      }
+      .btn-primary {
+        background: var(--accent-hero);
+        color: #fff;
+        box-shadow: 0 4px 20px rgba(217, 119, 6, 0.3);
+      }
+      .btn-primary:hover {
+        background: #b45309;
+        box-shadow: 0 8px 32px rgba(217, 119, 6, 0.4);
+      }
+      html[data-theme="light"] .btn-primary {
+        background: var(--accent);
+        box-shadow: 0 4px 20px rgba(217, 119, 6, 0.25);
+      }
+      html[data-theme="light"] .btn-primary:hover {
+        background: #b45309;
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--text-hero);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .btn-secondary:hover {
+        border-color: var(--text-hero);
+        background: rgba(255, 255, 255, 0.05);
+      }
+      html[data-theme="light"] .btn-secondary {
+        color: var(--text);
+        border-color: rgba(0, 0, 0, 0.15);
+      }
+      html[data-theme="light"] .btn-secondary:hover {
+        border-color: var(--text);
+        background: rgba(0, 0, 0, 0.04);
+      }
+      .btn .arrow {
+        transition: transform 0.3s var(--transition);
+        display: inline-block;
+      }
+      .btn:hover .arrow {
+        transform: translateX(4px) scale(1.1);
       }
 
-      /* ---------- education / experience ---------- */
-      .entry {
-        margin-bottom: 18px;
+      /* ===== Main Content ===== */
+      .main-content {
+        background: var(--bg);
+        transition: background 0.4s ease;
       }
-      .entry:last-child {
-        margin-bottom: 0;
+      .main-inner {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 28px;
       }
-      .entry-top {
+
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin-bottom: 28px;
+        padding-top: 8px;
+      }
+      .section-header h2 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.01em;
+      }
+      .section-header .section-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+      .section-header .section-link {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: gap 0.2s ease;
+      }
+      .section-header .section-link:hover {
+        gap: 10px;
+        text-decoration: none;
+      }
+
+      /* Research Areas */
+      .research-areas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin: 40px 0 56px;
+        padding: 32px 0 8px;
+        border-top: 1px solid var(--border);
+      }
+      @media (max-width: 720px) {
+        .research-areas {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding: 20px 0 4px;
+        }
+      }
+      .research-area {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 16px 20px;
+        background: var(--bg);
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        transition: all 0.2s ease;
+      }
+      .research-area:hover {
+        border-color: var(--accent);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow);
+      }
+      .research-area .ra-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .research-area .ra-emoji {
+        font-size: 22px;
+        line-height: 1;
+      }
+      .research-area .ra-num {
+        font-size: 11px;
+        font-weight: 600;
+        font-family: var(--font-mono);
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+      .research-area .ra-title {
+        font-family: var(--font-serif);
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .research-area .ra-desc {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.6;
+        max-width: 95%;
+        text-align: justify;
+        text-justify: inter-word;
+      }
+      @media (max-width: 720px) {
+        .research-area .ra-desc {
+          max-width: 100%;
+        }
+      }
+
+      /* Projects */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-bottom: 56px;
+      }
+      @media (max-width: 820px) {
+        .projects-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 540px) {
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .project-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 8px var(--shadow);
+        cursor: default;
+        display: flex;
+        flex-direction: column;
+      }
+      .project-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-6px);
+        box-shadow: 0 16px 40px -12px var(--shadow-lg);
+      }
+      .project-card .pc-visual {
+        aspect-ratio: 16/10;
+        background: var(--bg-hero);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      html[data-theme="light"] .project-card .pc-visual {
+        background: #0a0e14;
+      }
+      .project-card .pc-visual svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        opacity: 0.7;
+        transition:
+          opacity 0.3s ease,
+          transform 0.4s ease;
+      }
+      .project-card:hover .pc-visual svg {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+      .project-card .pc-number {
+        position: absolute;
+        top: 12px;
+        right: 14px;
+        font-size: 11px;
+        font-weight: 600;
+        font-family: var(--font-mono);
+        color: rgba(255, 255, 255, 0.2);
+        letter-spacing: 0.04em;
+      }
+      .project-card .pc-body {
+        padding: 18px 20px 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .project-card .pc-title {
+        font-family: var(--font-serif);
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.3;
+      }
+      .project-card .pc-desc {
+        font-size: 13.5px;
+        color: var(--text-muted);
+        line-height: 1.6;
+        flex: 1;
+        text-align: justify;
+        text-justify: inter-word;
+      }
+      .project-card .pc-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .project-card .pc-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .project-card .pc-tags span {
+        font-size: 9.5px;
+        font-weight: 500;
+        font-family: var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 2px 10px;
+        border-radius: 12px;
+      }
+      .project-card .pc-year {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+      }
+      .project-card .pc-arrow {
+        font-size: 18px;
+        color: var(--text-muted);
+        transition: all 0.2s ease;
+      }
+      .project-card:hover .pc-arrow {
+        transform: translateX(6px) scale(1.1);
+        color: var(--accent);
+      }
+
+      /* Experience - Accordion style */
+      .experience-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 56px;
+      }
+      .exp-item {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: border-color 0.2s ease;
+      }
+      .exp-item:hover {
+        border-color: var(--accent);
+      }
+      .exp-header {
         display: flex;
         justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        cursor: pointer;
+        background: var(--bg);
+        transition: background 0.15s ease;
+        user-select: none;
+      }
+      .exp-header:hover {
+        background: var(--accent-soft);
+      }
+      .exp-header .exp-title {
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--text);
+      }
+      .exp-header .exp-meta {
+        display: flex;
+        align-items: center;
         gap: 12px;
         flex-wrap: wrap;
       }
-      .entry-title {
-        font-weight: 600;
-        font-size: 15.5px;
-      }
-      .entry-date {
+      .exp-header .exp-org {
         font-size: 13px;
         color: var(--text-muted);
+      }
+      .exp-header .exp-date {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent);
         white-space: nowrap;
       }
-      .entry-org {
-        font-size: 14.5px;
+      .exp-toggle {
+        font-size: 18px;
         color: var(--text-muted);
-        margin-top: 1px;
-      }
-      .entry-desc {
-        font-size: 14.5px;
-        color: var(--text-muted);
-        margin-top: 6px;
-      }
-
-      /* ---------- projects ---------- */
-      .proj {
-        margin-bottom: 16px;
-      }
-      .proj:last-child {
-        margin-bottom: 0;
-      }
-      .proj-title {
-        font-weight: 600;
-        font-size: 15.5px;
-      }
-      .proj-title .links {
-        font-weight: 400;
-        font-size: 13px;
+        transition: transform 0.3s ease;
         margin-left: 8px;
-      }
-      .proj-desc {
-        font-size: 14.5px;
-        color: var(--text-muted);
-        margin: 3px 0 4px;
-      }
-      .tags {
-        font-size: 12.5px;
-        color: var(--accent);
-        font-family: monospace;
-      }
-
-      /* ---------- publications ---------- */
-      .entry,
-      .proj {
-        padding: 10px 12px;
-        margin-left: -12px;
-        margin-right: -12px;
-        border-radius: 8px;
-        transition:
-          background 0.2s ease,
-          transform 0.25s ease;
-      }
-      .entry:hover,
-      .proj:hover {
-        background: var(--accent-soft);
-        transform: translateX(4px);
-      }
-
-      .pub {
-        display: flex;
-        gap: 14px;
-        padding: 14px 12px;
-        margin: 0 -12px;
-        border-bottom: 1px solid var(--border);
-        border-radius: 8px;
-        transition:
-          background 0.2s ease,
-          transform 0.25s ease;
-      }
-      .pub:hover {
-        background: var(--accent-soft);
-        transform: translateX(4px);
-      }
-      .pub:first-child {
-        padding-top: 0;
-      }
-      .pub:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-      .pub-badge {
         flex-shrink: 0;
-        font-size: 11px;
-        font-family: monospace;
-        color: var(--accent);
-        background: var(--accent-soft);
-        border-radius: 5px;
-        padding: 3px 7px;
-        height: fit-content;
-        white-space: nowrap;
       }
-      .pub-title {
+      .exp-item.open .exp-toggle {
+        transform: rotate(180deg);
+      }
+      .exp-detail {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.4s ease,
+          padding 0.3s ease;
+        padding: 0 20px;
+        background: var(--bg-soft);
+      }
+      .exp-item.open .exp-detail {
+        max-height: 300px;
+        padding: 16px 20px 20px;
+      }
+      .exp-detail p {
+        font-size: 14px;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin: 0;
+        text-align: justify;
+        text-justify: inter-word;
+      }
+
+      /* Publications - with expandable description */
+      .publications-list {
+        margin-bottom: 56px;
+        border-top: 1px solid var(--border);
+      }
+      .pub-row {
+        display: grid;
+        grid-template-columns: 56px 1fr 130px 80px;
+        gap: 14px 20px;
+        padding: 16px 8px;
+        border-bottom: 1px solid var(--border);
+        align-items: start;
+        transition: background 0.15s ease;
+        border-radius: 4px;
+        margin-left: -8px;
+        margin-right: -8px;
+        cursor: pointer;
+      }
+      .pub-row:hover {
+        background: var(--accent-soft);
+      }
+      .pub-row .pub-year {
+        font-size: 13px;
         font-weight: 600;
-        font-size: 15px;
+        font-family: var(--font-mono);
+        color: var(--accent);
+        letter-spacing: 0.02em;
+        padding-top: 1px;
+      }
+      .pub-row .pub-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .pub-row .pub-title {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--text);
         line-height: 1.4;
       }
-      .pub-authors {
-        font-size: 13.5px;
+      .pub-row .pub-authors {
+        font-size: 13px;
         color: var(--text-muted);
-        margin-top: 3px;
       }
-      .pub-authors strong {
+      .pub-row .pub-authors strong {
         color: var(--text);
+        font-weight: 600;
       }
-      .pub-venue {
+      .pub-row .pub-venue {
         font-size: 13px;
         font-style: italic;
         color: var(--text-muted);
       }
-      .pub-links {
-        font-size: 12.5px;
-        margin-top: 4px;
+      .pub-row .pub-doi {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--accent);
+        text-align: right;
+        padding-top: 1px;
+        white-space: nowrap;
       }
-
-      /* ---------- toolkit ---------- */
-      .toolkit-row {
-        margin-bottom: 10px;
-        font-size: 14.5px;
+      .pub-row .pub-doi a {
+        color: var(--accent);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: gap 0.2s ease;
       }
-      .toolkit-row:last-child {
-        margin-bottom: 0;
+      .pub-row .pub-doi a:hover {
+        gap: 10px;
+        text-decoration: none;
       }
-      .toolkit-label {
-        font-weight: 600;
-        margin-right: 6px;
+      /* expandable description for publications */
+      .pub-description {
+        grid-column: 2 / -1;
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.35s ease,
+          padding 0.3s ease;
+        padding: 0 0 0 0;
       }
-
-      footer {
-        text-align: center;
-        font-size: 12.5px;
+      .pub-row.open .pub-description {
+        max-height: 120px;
+        padding: 8px 0 4px 0;
+      }
+      .pub-description p {
+        font-size: 13.5px;
         color: var(--text-muted);
-        margin-top: 56px;
-        padding-top: 24px;
+        line-height: 1.6;
+        margin: 0;
+        text-align: justify;
+        text-justify: inter-word;
+        border-top: 1px dashed var(--border);
+        padding-top: 10px;
+      }
+
+      @media (max-width: 820px) {
+        .pub-row {
+          grid-template-columns: 1fr;
+          gap: 4px;
+          padding: 14px 8px;
+        }
+        .pub-row .pub-year {
+          font-size: 12px;
+        }
+        .pub-row .pub-doi {
+          text-align: left;
+          padding-top: 4px;
+        }
+        .pub-description {
+          grid-column: 1;
+        }
+        .exp-header {
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .exp-header .exp-meta {
+          width: 100%;
+          justify-content: flex-start;
+        }
+      }
+
+      /* About */
+      .about-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px 56px;
+        padding: 24px 0 40px;
         border-top: 1px solid var(--border);
+        margin-top: 8px;
+      }
+      @media (max-width: 820px) {
+        .about-section {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+      }
+      .about-left {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .about-left .about-eyebrow {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .about-left .about-headline {
+        font-family: var(--font-serif);
+        font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.2;
+      }
+      .about-left .about-text {
+        font-size: 14.5px;
+        color: var(--text-muted);
+        line-height: 1.7;
+        max-width: 98%;
+        text-align: justify;
+        text-justify: inter-word;
+      }
+      @media (max-width: 820px) {
+        .about-left .about-text {
+          max-width: 100%;
+        }
+      }
+      .about-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 28px;
+        align-content: start;
+      }
+      @media (max-width: 480px) {
+        .about-right {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+      }
+      .about-block {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .about-block .ab-label {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+      }
+      .about-block .ab-value {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .about-block .ab-value-sm {
+        font-size: 12.5px;
+        font-weight: 400;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Footer */
+      .site-footer {
+        background: var(--bg-hero);
+        border-top: 1px solid var(--border-hero);
+        padding: 32px 28px 28px;
+        margin-top: 8px;
+        transition: background 0.4s ease;
+      }
+      html[data-theme="light"] .site-footer {
+        background: var(--bg-soft);
+        border-top: 1px solid var(--border);
+      }
+      .footer-inner {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-copy {
+        font-size: 13px;
+        color: var(--text-hero-muted);
+      }
+      html[data-theme="light"] .footer-copy {
+        color: var(--text-muted);
+      }
+      .footer-copy strong {
+        color: var(--text-hero);
+        font-weight: 600;
+      }
+      html[data-theme="light"] .footer-copy strong {
+        color: var(--text);
+      }
+      .footer-socials {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .footer-socials a {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-hero-muted);
+        transition: all 0.3s var(--transition);
+        text-decoration: none;
+      }
+      .footer-socials a:hover {
+        border-color: var(--accent-hero);
+        color: var(--text-hero);
+        transform: translateY(-3px) scale(1.06);
+        text-decoration: none;
+      }
+      html[data-theme="light"] .footer-socials a {
+        border-color: rgba(0, 0, 0, 0.08);
+        color: var(--text-muted);
+      }
+      html[data-theme="light"] .footer-socials a:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      .footer-socials a svg {
+        width: 15px;
+        height: 15px;
+      }
+      @media (max-width: 480px) {
+        .footer-inner {
+          flex-direction: column;
+          text-align: center;
+        }
+        .site-footer {
+          padding: 24px 16px 20px;
+        }
+      }
+
+      .text-justify {
+        text-align: justify;
+        text-justify: inter-word;
+      }
+      .hero-desc,
+      .about-text,
+      .ra-desc,
+      .pc-desc,
+      .exp-detail p {
+        text-align: justify;
+        text-justify: inter-word;
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          min-height: 72vh;
+          min-height: 72dvh;
+          padding: 12px 16px 32px;
+        }
+        .hero-headline {
+          font-size: clamp(1.8rem, 8vw, 2.4rem);
+        }
+        .hero-portrait {
+          max-width: 180px;
+          margin: 0 auto;
+        }
+        .hero-left {
+          align-items: center;
+        }
+        .hero-meta {
+          align-items: center;
+        }
+        .main-inner {
+          padding: 0 16px;
+        }
+        .section-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+        }
+        .project-card .pc-body {
+          padding: 14px 16px 16px;
+        }
+        .project-card .pc-title {
+          font-size: 15px;
+        }
+        .exp-header {
+          padding: 14px 16px;
+        }
+        .exp-header .exp-title {
+          font-size: 14px;
+        }
+        .exp-detail p {
+          font-size: 13px;
+        }
       }
     </style>
   </head>
   <body>
+    <!-- ===== Scroll Progress ===== -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ===== Cursor Glow ===== -->
     <div class="glow" id="glow" aria-hidden="true"></div>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-      <svg
-        class="moon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-      </svg>
-      <svg
-        class="sun"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="4" />
-        <path
-          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-        />
-      </svg>
-    </button>
-    <div class="wrapper">
-      <header>
-        <div class="avatar">
-          <img
-            src="assets/yousef2.png"
-            alt="Yousef Esmaeili"
-            class="avatar-light"
-          />
-          <img
-            src="assets/yousef1.png"
-            alt="Yousef Esmaeili"
-            class="avatar-dark"
-          />
-        </div>
-        <h1>Yousef Esmaeili</h1>
-        <div class="role">Geospatial Data Scientist</div>
-        <div class="affil">
-          <a href="https://nit.ac.ir/en"
-            >Babol Noshirvani University</a
+
+    <!-- ===== STICKY HEADER (نام و تخصص) ===== -->
+    <header class="sticky-header" id="stickyHeader">
+      <div class="header-inner">
+        <span class="header-name">YOUSEF ESMAEILI</span>
+        <span class="header-title">Geospatial Data Scientist</span>
+      </div>
+    </header>
+
+    <!-- ===== NAVIGATION (center, macOS style) ===== -->
+    <nav
+      class="navbar"
+      id="navbar"
+      role="navigation"
+      aria-label="Main navigation"
+    >
+      <div class="nav-links">
+        <a href="#work" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#publications" class="nav-link">Research</a>
+        <a href="#about" class="nav-link">About</a>
+
+        <!-- Social Dropdown (click to toggle) -->
+        <div class="nav-dropdown" id="socialDropdown">
+          <button
+            class="dropbtn"
+            id="socialDropBtn"
+            aria-haspopup="true"
+            aria-expanded="false"
           >
+            Social ▾
+          </button>
+          <div class="dropdown-content" id="socialDropdownContent" role="menu">
+            <a
+              href="https://scholar.google.com/citations?user=mWDkFcAAAAAJ&hl=en"
+              target="_blank"
+              rel="noopener"
+              role="menuitem"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.024 14.978 9.5 12 9.5c-2.977 0-5.548 1.524-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"
+                />
+              </svg>
+              Scholar
+            </a>
+            <a
+              href="https://github.com/Yousefess"
+              target="_blank"
+              rel="noopener"
+              role="menuitem"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.089-.744.084-.729.084-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                />
+              </svg>
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/yousef-esmaeili/"
+              target="_blank"
+              rel="noopener"
+              role="menuitem"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.554V9h3.565v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.268V1.729C24 .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+              LinkedIn
+            </a>
+            <a href="mailto:yousefes@stu.nit.ac.ir" role="menuitem">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              Email
+            </a>
+          </div>
         </div>
-        <div class="email">yousefes@stu.nit.ac.ir</div>
-        <div class="socials">
+
+        <a href="mailto:yousefes@stu.nit.ac.ir" class="nav-link nav-cta"
+          >Let's work together ↗</a
+        >
+        <button
+          class="nav-theme-toggle"
+          id="navThemeToggle"
+          aria-label="Toggle dark mode"
+        >
+          <svg
+            class="moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg
+            class="sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+            />
+          </svg>
+        </button>
+        <button
+          class="nav-hamburger"
+          id="navHamburger"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- mobile menu -->
+    <div
+      class="nav-mobile"
+      id="navMobile"
+      role="navigation"
+      aria-label="Mobile navigation"
+    >
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Research</a>
+      <a href="#about">About</a>
+      <div class="nav-dropdown-mobile">
+        <a
+          href="https://scholar.google.com/citations?user=mWDkFcAAAAAJ&hl=en"
+          target="_blank"
+          >📚 Scholar</a
+        >
+        <a href="https://github.com/Yousefess" target="_blank">🐙 GitHub</a>
+        <a href="https://www.linkedin.com/in/yousef-esmaeili/" target="_blank"
+          >🔗 LinkedIn</a
+        >
+        <a href="mailto:yousefes@stu.nit.ac.ir">✉️ Email</a>
+      </div>
+      <a href="mailto:yousefes@stu.nit.ac.ir" class="nav-cta"
+        >Let's work together ↗</a
+      >
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+      <div class="hero-canvas-wrap">
+        <canvas id="heroCanvas"></canvas>
+      </div>
+      <div class="hero-content">
+        <div class="hero-left">
+          <div class="hero-portrait">
+            <img
+              src="assets/yousef2.png"
+              alt="Yousef Esmaeili"
+              class="light-img"
+            />
+            <img
+              src="assets/yousef1.png"
+              alt="Yousef Esmaeili"
+              class="dark-img"
+            />
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-location">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Mazandaran, Iran
+            </div>
+            <div class="hero-status">
+              <span class="hero-status-dot"></span>
+              Available for collaboration
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-eyebrow">I study movement through space</div>
+          <h1 class="hero-headline">
+            Spatial data.<br />
+            AI models.<br />
+            <span class="hl-accent">Real-world</span> impact.
+          </h1>
+          <p class="hero-desc">
+            I develop intelligent systems to understand, predict, and improve
+            how objects and people move in the real world.
+          </p>
+          <div class="hero-ctas">
+            <a href="#work" class="btn btn-primary"
+              >Explore my work <span class="arrow">↗</span></a
+            >
+            <a
+              href="assets/Yousef%20Esmaeili.pdf"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary"
+              >View CV
+              <span
+                style="display: inline-block; transition: transform 0.3s ease"
+                >⬇</span
+              ></a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+      <div class="main-inner">
+        <!-- RESEARCH AREAS -->
+        <div class="research-areas reveal">
+          <div class="research-area reveal-d1">
+            <div class="ra-head">
+              <span class="ra-emoji">🧠</span>
+              <span class="ra-num">01</span>
+            </div>
+            <span class="ra-title">Spatial AI</span>
+            <span class="ra-desc"
+              >Machine learning and deep models for geographic and spatial
+              systems.</span
+            >
+          </div>
+          <div class="research-area reveal-d2">
+            <div class="ra-head">
+              <span class="ra-emoji">🌊</span>
+              <span class="ra-num">02</span>
+            </div>
+            <span class="ra-title">Movement Intelligence</span>
+            <span class="ra-desc"
+              >Understanding and predicting how objects move through space and
+              time.</span
+            >
+          </div>
+          <div class="research-area reveal-d3">
+            <div class="ra-head">
+              <span class="ra-emoji">🏙️</span>
+              <span class="ra-num">03</span>
+            </div>
+            <span class="ra-title">Urban &amp; Maritime Systems</span>
+            <span class="ra-desc"
+              >From autonomous vessels to pedestrian mobility and smart
+              transportation systems.</span
+            >
+          </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <section id="work">
+          <div class="section-header reveal">
+            <h2>Projects</h2>
+            <span class="section-label">Featured Research</span>
+            <a href="#" class="section-link" id="viewAllProjects"
+              >View all projects ↗</a
+            >
+          </div>
+
+          <div class="projects-grid" id="projectsGrid">
+            <!-- Project 1 -->
+            <div class="project-card reveal reveal-d1">
+              <div class="pc-visual">
+                <svg
+                  viewBox="0 0 400 250"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect width="400" height="250" fill="#070B10" rx="0" />
+                  <g stroke="rgba(255,255,255,0.04)" stroke-width="0.5">
+                    <line x1="0" y1="50" x2="400" y2="50" />
+                    <line x1="0" y1="100" x2="400" y2="100" />
+                    <line x1="0" y1="150" x2="400" y2="150" />
+                    <line x1="0" y1="200" x2="400" y2="200" />
+                    <line x1="80" y1="0" x2="80" y2="250" />
+                    <line x1="160" y1="0" x2="160" y2="250" />
+                    <line x1="240" y1="0" x2="240" y2="250" />
+                    <line x1="320" y1="0" x2="320" y2="250" />
+                  </g>
+                  <path
+                    d="M40 200 Q120 160 180 180 Q240 200 300 140 Q340 100 370 70"
+                    stroke="#4F8CFF"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M60 180 Q140 210 200 160 Q260 110 320 130 Q360 150 380 90"
+                    stroke="#14B8A6"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    opacity="0.5"
+                  />
+                  <path
+                    d="M20 220 Q100 200 150 230 Q220 260 280 200 Q340 160 390 120"
+                    stroke="#F59E0B"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                    opacity="0.4"
+                  />
+                  <circle
+                    cx="180"
+                    cy="180"
+                    r="3"
+                    fill="#4F8CFF"
+                    opacity="0.7"
+                  />
+                  <circle
+                    cx="300"
+                    cy="140"
+                    r="3"
+                    fill="#4F8CFF"
+                    opacity="0.7"
+                  />
+                  <circle
+                    cx="200"
+                    cy="160"
+                    r="2.5"
+                    fill="#14B8A6"
+                    opacity="0.6"
+                  />
+                  <circle
+                    cx="320"
+                    cy="130"
+                    r="2.5"
+                    fill="#14B8A6"
+                    opacity="0.6"
+                  />
+                  <circle cx="180" cy="180" r="4" fill="#4F8CFF" opacity="0.9">
+                    <animate
+                      attributeName="cx"
+                      values="180;300;180"
+                      dur="6s"
+                      repeatCount="indefinite"
+                    />
+                    <animate
+                      attributeName="cy"
+                      values="180;140;180"
+                      dur="6s"
+                      repeatCount="indefinite"
+                    />
+                  </circle>
+                  <circle
+                    cx="200"
+                    cy="160"
+                    r="3.5"
+                    fill="#14B8A6"
+                    opacity="0.8"
+                  >
+                    <animate
+                      attributeName="cx"
+                      values="200;320;200"
+                      dur="7s"
+                      repeatCount="indefinite"
+                    />
+                    <animate
+                      attributeName="cy"
+                      values="160;130;160"
+                      dur="7s"
+                      repeatCount="indefinite"
+                    />
+                  </circle>
+                </svg>
+                <span class="pc-number">01</span>
+              </div>
+              <div class="pc-body">
+                <div class="pc-title">Vessel Trajectory Prediction</div>
+                <div class="pc-desc">
+                  Deep sequence models for maritime trajectory prediction using
+                  AIS and ocean environmental data.
+                </div>
+                <div class="pc-footer">
+                  <div class="pc-tags">
+                    <span>Transformer</span><span>AIS</span
+                    ><span>FlashAttention</span>
+                  </div>
+                  <div class="pc-year">2026</div>
+                  <span class="pc-arrow">↗</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card reveal reveal-d2">
+              <div class="pc-visual">
+                <svg
+                  viewBox="0 0 400 250"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect width="400" height="250" fill="#070B10" rx="0" />
+                  <g opacity="0.3">
+                    <circle
+                      cx="120"
+                      cy="80"
+                      r="18"
+                      fill="#4F8CFF"
+                      opacity="0.2"
+                    />
+                    <circle
+                      cx="140"
+                      cy="90"
+                      r="14"
+                      fill="#4F8CFF"
+                      opacity="0.3"
+                    />
+                    <circle
+                      cx="160"
+                      cy="85"
+                      r="20"
+                      fill="#4F8CFF"
+                      opacity="0.25"
+                    />
+                    <circle
+                      cx="250"
+                      cy="140"
+                      r="22"
+                      fill="#14B8A6"
+                      opacity="0.2"
+                    />
+                    <circle
+                      cx="270"
+                      cy="150"
+                      r="16"
+                      fill="#14B8A6"
+                      opacity="0.3"
+                    />
+                    <circle
+                      cx="290"
+                      cy="145"
+                      r="24"
+                      fill="#14B8A6"
+                      opacity="0.2"
+                    />
+                    <circle
+                      cx="80"
+                      cy="180"
+                      r="12"
+                      fill="#F59E0B"
+                      opacity="0.2"
+                    />
+                    <circle
+                      cx="95"
+                      cy="190"
+                      r="10"
+                      fill="#F59E0B"
+                      opacity="0.25"
+                    />
+                  </g>
+                  <path
+                    d="M100 200 Q150 160 200 140 Q250 120 300 150 Q340 170 370 140"
+                    stroke="#4F8CFF"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    opacity="0.4"
+                  />
+                  <path
+                    d="M80 180 Q140 200 200 180 Q260 160 320 190"
+                    stroke="#14B8A6"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                    opacity="0.35"
+                  />
+                  <path
+                    d="M120 220 Q180 200 240 210 Q300 220 350 190"
+                    stroke="#F59E0B"
+                    stroke-width="0.8"
+                    stroke-linecap="round"
+                    opacity="0.3"
+                  />
+                  <circle
+                    cx="100"
+                    cy="200"
+                    r="3.5"
+                    fill="#4F8CFF"
+                    opacity="0.8"
+                  >
+                    <animate
+                      attributeName="cx"
+                      values="100;300;100"
+                      dur="8s"
+                      repeatCount="indefinite"
+                    />
+                    <animate
+                      attributeName="cy"
+                      values="200;150;200"
+                      dur="8s"
+                      repeatCount="indefinite"
+                    />
+                  </circle>
+                  <circle cx="80" cy="180" r="3" fill="#14B8A6" opacity="0.7">
+                    <animate
+                      attributeName="cx"
+                      values="80;320;80"
+                      dur="9s"
+                      repeatCount="indefinite"
+                    />
+                    <animate
+                      attributeName="cy"
+                      values="180;190;180"
+                      dur="9s"
+                      repeatCount="indefinite"
+                    />
+                  </circle>
+                </svg>
+                <span class="pc-number">02</span>
+              </div>
+              <div class="pc-body">
+                <div class="pc-title">Pedestrian Mobility Analysis</div>
+                <div class="pc-desc">
+                  Modeling pedestrian trajectories to identify urban
+                  attractiveness areas using dwell-time and flow-density
+                  signals.
+                </div>
+                <div class="pc-footer">
+                  <div class="pc-tags">
+                    <span>Transformer</span><span>FlashAttention</span
+                    ><span>CNN</span>
+                  </div>
+                  <div class="pc-year">2025</div>
+                  <span class="pc-arrow">↗</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card reveal reveal-d3">
+              <div class="pc-visual">
+                <svg
+                  viewBox="0 0 400 250"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect width="400" height="250" fill="#070B10" rx="0" />
+                  <g stroke="rgba(255,255,255,0.04)" stroke-width="0.5">
+                    <line x1="0" y1="60" x2="400" y2="60" />
+                    <line x1="0" y1="120" x2="400" y2="120" />
+                    <line x1="0" y1="180" x2="400" y2="180" />
+                    <line x1="70" y1="0" x2="70" y2="250" />
+                    <line x1="150" y1="0" x2="150" y2="250" />
+                    <line x1="230" y1="0" x2="230" y2="250" />
+                    <line x1="310" y1="0" x2="310" y2="250" />
+                  </g>
+                  <g stroke="#4F8CFF" stroke-width="1" opacity="0.3">
+                    <line x1="70" y1="120" x2="150" y2="60" />
+                    <line x1="150" y1="60" x2="230" y2="120" />
+                    <line x1="230" y1="120" x2="310" y2="60" />
+                    <line x1="150" y1="60" x2="310" y2="180" />
+                    <line x1="70" y1="120" x2="230" y2="180" />
+                    <line x1="230" y1="120" x2="150" y2="180" />
+                  </g>
+                  <circle cx="70" cy="120" r="5" fill="#4F8CFF" opacity="0.5" />
+                  <circle cx="150" cy="60" r="5" fill="#4F8CFF" opacity="0.6" />
+                  <circle
+                    cx="230"
+                    cy="120"
+                    r="5"
+                    fill="#4F8CFF"
+                    opacity="0.5"
+                  />
+                  <circle cx="310" cy="60" r="5" fill="#4F8CFF" opacity="0.4" />
+                  <circle
+                    cx="310"
+                    cy="180"
+                    r="5"
+                    fill="#14B8A6"
+                    opacity="0.5"
+                  />
+                  <circle
+                    cx="230"
+                    cy="180"
+                    r="5"
+                    fill="#14B8A6"
+                    opacity="0.4"
+                  />
+                  <path
+                    d="M70 120 L150 60 L230 120 L310 180"
+                    stroke="#F59E0B"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    opacity="0.5"
+                  />
+                  <circle cx="70" cy="120" r="4" fill="#F59E0B" opacity="0.9">
+                    <animate
+                      attributeName="cx"
+                      values="70;150;230;310;70"
+                      dur="10s"
+                      repeatCount="indefinite"
+                    />
+                    <animate
+                      attributeName="cy"
+                      values="120;60;120;180;120"
+                      dur="10s"
+                      repeatCount="indefinite"
+                    />
+                  </circle>
+                </svg>
+                <span class="pc-number">03</span>
+              </div>
+              <div class="pc-body">
+                <div class="pc-title">Transportation Safety Intelligence</div>
+                <div class="pc-desc">
+                  Graph-based reinforcement learning for optimal maritime route
+                  planning, balancing efficiency with collision avoidance.
+                </div>
+                <div class="pc-footer">
+                  <div class="pc-tags">
+                    <span>GraphPPO</span><span>CNN</span><span>Attention</span>
+                  </div>
+                  <div class="pc-year">2026</div>
+                  <span class="pc-arrow">↗</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPERIENCE - Accordion -->
+        <section id="experience">
+          <div class="section-header reveal">
+            <h2>Experience</h2>
+            <span class="section-label">Professional</span>
+          </div>
+          <div class="experience-list">
+            <div class="exp-item reveal reveal-d1">
+              <div class="exp-header" onclick="toggleExp(this)">
+                <span class="exp-title"
+                  >Geospatial Data Scientist / Researcher</span
+                >
+                <div class="exp-meta">
+                  <span class="exp-org">Organization Name</span>
+                  <span class="exp-date">Present</span>
+                  <span class="exp-toggle">▾</span>
+                </div>
+              </div>
+              <div class="exp-detail">
+                <p>
+                  Developing trajectory prediction and path planning models for
+                  maritime and urban mobility applications using deep learning
+                  and graph-based reinforcement learning. Working with AIS data,
+                  Transformer architectures, and GraphPPO for safe and efficient
+                  route optimization.
+                </p>
+              </div>
+            </div>
+            <div class="exp-item reveal reveal-d2">
+              <div class="exp-header" onclick="toggleExp(this)">
+                <span class="exp-title">Research Assistant</span>
+                <div class="exp-meta">
+                  <span class="exp-org">University / Lab Name</span>
+                  <span class="exp-date">2023 – 2024</span>
+                  <span class="exp-toggle">▾</span>
+                </div>
+              </div>
+              <div class="exp-detail">
+                <p>
+                  Contributed to research on pedestrian trajectory analysis and
+                  urban attractiveness area detection using spatial clustering
+                  and deep sequence models. Implemented CNN-LSTM models for
+                  trajectory classification and dwell-time analysis.
+                </p>
+              </div>
+            </div>
+            <div class="exp-item reveal reveal-d3">
+              <div class="exp-header" onclick="toggleExp(this)">
+                <span class="exp-title">GIS Developer (Intern)</span>
+                <div class="exp-meta">
+                  <span class="exp-org">Geospatial Solutions Co.</span>
+                  <span class="exp-date">2022</span>
+                  <span class="exp-toggle">▾</span>
+                </div>
+              </div>
+              <div class="exp-detail">
+                <p>
+                  Developed web-based GIS dashboards for urban mobility
+                  monitoring using Leaflet and PostGIS. Built ETL pipelines for
+                  real-time GPS data processing and visualization.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PUBLICATIONS - with expandable description -->
+        <section id="publications">
+          <div class="section-header reveal">
+            <h2>Publications</h2>
+            <span class="section-label">Selected Publications</span>
+          </div>
+
+          <div class="publications-list">
+            <div class="pub-row reveal reveal-d1" onclick="togglePub(this)">
+              <div class="pub-year">2026</div>
+              <div class="pub-info">
+                <div class="pub-title">
+                  Context-aware vessel trajectory prediction using
+                  FlashAttention and maritime spatial features
+                </div>
+                <div class="pub-authors">
+                  <strong>Yousef Esmaeili</strong>, Hamid Motieyan, Reza
+                  Dezvareh
+                </div>
+                <div class="pub-venue">Ocean Engineering</div>
+              </div>
+              <div></div>
+              <div class="pub-doi">
+                <a
+                  href="https://doi.org/10.1016/j.oceaneng.2025.123711"
+                  target="_blank"
+                  rel="noopener"
+                  onclick="event.stopPropagation()"
+                  >DOI ↗</a
+                >
+              </div>
+              <div class="pub-description">
+                <p>
+                  This paper introduces a novel approach for vessel trajectory
+                  prediction using FlashAttention to capture long-range
+                  dependencies in AIS data, combined with maritime environmental
+                  features such as wind and current for improved accuracy.
+                </p>
+              </div>
+            </div>
+            <div class="pub-row reveal reveal-d2" onclick="togglePub(this)">
+              <div class="pub-year">2025</div>
+              <div class="pub-info">
+                <div class="pub-title">
+                  From Paths to Places: Analyzing Pedestrian Trajectories and
+                  Built Environment Factors for Walkability and Attractive Area
+                  Detection
+                </div>
+                <div class="pub-authors">
+                  Hamid Motieyan, <strong>Yousef Esmaeili</strong>
+                </div>
+                <div class="pub-venue">Spatial Information Research</div>
+              </div>
+              <div></div>
+              <div class="pub-doi">
+                <a
+                  href="https://doi.org/10.1007/s41324-025-00660-x"
+                  target="_blank"
+                  rel="noopener"
+                  onclick="event.stopPropagation()"
+                  >DOI ↗</a
+                >
+              </div>
+              <div class="pub-description">
+                <p>
+                  This study analyzes pedestrian GPS trajectories to identify
+                  urban attractiveness areas by combining dwell-time patterns,
+                  flow-density, and built environment factors using spatial
+                  clustering and machine learning.
+                </p>
+              </div>
+            </div>
+            <div class="pub-row reveal reveal-d3" onclick="togglePub(this)">
+              <div class="pub-year">2024</div>
+              <div class="pub-info">
+                <div class="pub-title">
+                  Investigating Individual and Mixed of Urban Land Use on
+                  Bicycle Transportation using Spatial Computing
+                  <span style="font-weight: 400; color: var(--text-muted)"
+                    >[In Persian]</span
+                  >
+                </div>
+                <div class="pub-authors">
+                  <strong>Yousef Esmaeili</strong>, Hamid Motieyan
+                </div>
+                <div class="pub-venue">
+                  Scientific-Research Quarterly of Geographical Data (SEPEHR)
+                </div>
+              </div>
+              <div></div>
+              <div class="pub-doi">
+                <a
+                  href="https://doi.org/10.22131/sepehr.2024.2032133.3081"
+                  target="_blank"
+                  rel="noopener"
+                  onclick="event.stopPropagation()"
+                  >DOI ↗</a
+                >
+              </div>
+              <div class="pub-description">
+                <p>
+                  This research investigates the impact of urban land use
+                  patterns on bicycle transportation using spatial computing and
+                  GIS analysis, exploring how mixed-use developments affect
+                  cycling behavior.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="about-section reveal">
+          <div class="about-left">
+            <span class="about-eyebrow">About Me</span>
+            <div class="about-headline">
+              Building the future with spatial data.
+            </div>
+            <p class="about-text">
+              My path started in <strong>Surveying Engineering</strong>, where I
+              learned to measure and model the physical world with precision.
+              That foundation pulled me toward a Master's in
+              <strong>Geospatial Information Science (GIS)</strong>, and from
+              there into a research focus at the intersection of spatial data
+              and machine learning: <strong>trajectory modeling</strong>.
+            </p>
+            <p class="about-text">
+              I work on predicting and planning the paths of moving objects,
+              ships navigating open water, cyclists moving through city
+              networks, and pedestrians crossing urban space.
+            </p>
+            <p class="about-text" style="margin-top: 4px">
+              Open to research collaborations, academic opportunities, and roles
+              in geospatial data science.
+            </p>
+          </div>
+          <div class="about-right">
+            <div class="about-block">
+              <span class="ab-label">Education</span>
+              <span class="ab-value">M.Sc. Geospatial Information Science</span>
+              <span class="ab-value-sm"
+                >Babol Noshirvani University · 2023–2025</span
+              >
+            </div>
+            <div class="about-block">
+              <span class="ab-label">Focus</span>
+              <span class="ab-value"
+                >Spatial AI · Trajectory Modeling · GIS</span
+              >
+            </div>
+            <div class="about-block" style="grid-column: 1/3">
+              <span class="ab-label">Programming &amp; Databases</span>
+              <span
+                class="ab-value-sm"
+                style="font-size: 13px; font-weight: 500; color: var(--text)"
+                >Python · SQL · PostGIS · DuckDB</span
+              >
+            </div>
+            <div class="about-block" style="grid-column: 1/3">
+              <span class="ab-label">ML &amp; Web Frameworks</span>
+              <span
+                class="ab-value-sm"
+                style="font-size: 13px; font-weight: 500; color: var(--text)"
+                >PyTorch · FastAPI · Streamlit</span
+              >
+            </div>
+            <div class="about-block" style="grid-column: 1/3">
+              <span class="ab-label">Geospatial Libraries</span>
+              <span
+                class="ab-value-sm"
+                style="font-size: 13px; font-weight: 500; color: var(--text)"
+                >GeoPandas · Shapely · Rasterio · Geemap</span
+              >
+            </div>
+            <div class="about-block" style="grid-column: 1/3">
+              <span class="ab-label">GIS Software</span>
+              <span
+                class="ab-value-sm"
+                style="font-size: 13px; font-weight: 500; color: var(--text)"
+                >QGIS · ArcGIS · ArcGIS Pro</span
+              >
+            </div>
+            <div class="about-block" style="grid-column: 1/3">
+              <span class="ab-label">Development Tools</span>
+              <span
+                class="ab-value-sm"
+                style="font-size: 13px; font-weight: 500; color: var(--text)"
+                >Docker · Git</span
+              >
+            </div>
+            <div
+              class="about-block"
+              style="
+                grid-column: 1/3;
+                margin-top: 4px;
+                padding-top: 10px;
+                border-top: 1px solid var(--border);
+              "
+            >
+              <span class="ab-label">Interests</span>
+              <span
+                class="ab-value-sm"
+                style="font-size: 13px; color: var(--text-muted)"
+                >Movement · Cities · Ocean · People</span
+              >
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-copy">
+          © <span id="year"></span> <strong>Yousef Esmaeili</strong>
+        </div>
+        <div class="footer-socials">
           <a
             href="https://scholar.google.com/citations?user=mWDkFcAAAAAJ&hl=en"
-            aria-label="Google Scholar"
             target="_blank"
             rel="noopener"
+            aria-label="Google Scholar"
           >
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path
@@ -574,9 +2525,9 @@
           </a>
           <a
             href="https://github.com/Yousefess"
-            aria-label="GitHub"
             target="_blank"
             rel="noopener"
+            aria-label="GitHub"
           >
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path
@@ -586,9 +2537,9 @@
           </a>
           <a
             href="https://www.linkedin.com/in/yousef-esmaeili/"
-            aria-label="LinkedIn"
             target="_blank"
             rel="noopener"
+            aria-label="LinkedIn"
           >
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path
@@ -596,266 +2547,124 @@
               />
             </svg>
           </a>
-          <a
-            href="assets/Yousef%20Esmaeili.pdf"
-            aria-label="Download CV"
-            class="cv-btn"
-            download
-            >CV</a
-          >
-        </div>
-      </header>
-
-      <section id="about" class="reveal">
-        <h2>About Me</h2>
-        <p>
-          My path started in <strong>Surveying Engineering</strong>, where I
-          learned to measure and model the physical world with precision. That
-          foundation pulled me toward a Master's in
-          <strong>Geospatial Information Science (GIS)</strong>, and from there
-          into a research focus at the intersection of spatial data and machine
-          learning: <strong>trajectory modeling</strong>.
-        </p>
-        <p>
-          I work on predicting and planning the paths of moving objects — ships
-          navigating open water, cyclists moving through city networks, and
-          pedestrians crossing urban space — using sequence models like LSTM and
-          GRU, attention-based architectures including Transformers and
-          FlashAttention, CNNs for spatial feature extraction, and graph-based
-          reinforcement learning (GraphPPO) for path planning.
-        </p>
-        <p>
-          Open to research collaborations, academic opportunities, and roles in
-          geospatial data science.
-        </p>
-      </section>
-
-      <section id="education" class="reveal">
-        <h2>Education</h2>
-        <div class="entry">
-          <div class="entry-top">
-            <div class="entry-title">
-              M.Sc. Geospatial Information Science (GIS)
-            </div>
-            <div class="entry-date">2023 – 2025</div>
-          </div>
-          <div class="entry-org">
-            Babol Noshirvani University · Department of Geomatics
-          </div>
-          <div class="entry-desc">
-            Thesis: Spatio-temporal Ship Trajectory Modeling using Neural
-            Networks and Marine Environmental Data
-          </div>
-        </div>
-        <div class="entry">
-          <div class="entry-top">
-            <div class="entry-title">B.Sc. Surveying Engineering</div>
-            <div class="entry-date">2019 – 2023</div>
-          </div>
-          <div class="entry-org">
-            Babol Noshirvani University · Department of Geomatics
-          </div>
-          <div class="entry-desc">
-            Thesis: Examining and modeling the trajectories of moving objects
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" class="reveal">
-        <h2>Experience</h2>
-        <!-- EDIT: replace with your real roles, organizations, and dates -->
-        <div class="entry">
-          <div class="entry-top">
-            <div class="entry-title">
-              Geospatial Data Scientist / Researcher
-            </div>
-            <div class="entry-date">Present</div>
-          </div>
-          <div class="entry-org">Organization Name</div>
-          <div class="entry-desc">
-            Developing trajectory prediction and path planning models for
-            maritime and urban mobility applications using deep learning and
-            graph-based reinforcement learning.
-          </div>
-        </div>
-        <div class="entry">
-          <div class="entry-top">
-            <div class="entry-title">Research Assistant</div>
-            <div class="entry-date">— Add dates —</div>
-          </div>
-          <div class="entry-org">University / Lab Name</div>
-          <div class="entry-desc">
-            Contributed to research on pedestrian trajectory analysis and urban
-            attractiveness area detection using spatial clustering and deep
-            sequence models.
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="reveal">
-        <h2>Selected Projects</h2>
-        <!-- EDIT: replace # with your real repo / paper URLs -->
-        <div class="proj">
-          <div class="proj-title">
-            Ship Trajectory Prediction
-            <span class="links"
-              >[<a href="#">code</a>] [<a href="#">paper</a>]</span
+          <a href="mailto:yousefes@stu.nit.ac.ir" aria-label="Email">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
             >
-          </div>
-          <div class="proj-desc">
-            Deep sequence models trained on AIS trajectory data to forecast
-            vessel positions and headings, capturing long-range dependencies in
-            maritime movement patterns.
-          </div>
-          <div class="tags">LSTM · GRU · Transformer · Attention</div>
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </a>
         </div>
-        <div class="proj">
-          <div class="proj-title">
-            Ship Path Planning
-            <span class="links"
-              >[<a href="#">code</a>] [<a href="#">paper</a>]</span
-            >
-          </div>
-          <div class="proj-desc">
-            Graph-based reinforcement learning approach for optimal maritime
-            route planning, balancing efficiency with collision avoidance.
-          </div>
-          <div class="tags">GraphPPO · CNN · Attention</div>
-        </div>
-        <div class="proj">
-          <div class="proj-title">
-            Bicycle Trajectory Analysis
-            <span class="links"
-              >[<a href="#">code</a>] [<a href="#">paper</a>]</span
-            >
-          </div>
-          <div class="proj-desc">
-            Analysis of large-scale cycling GPS trajectories to uncover route
-            preferences, speed profiles, and network usage patterns.
-          </div>
-          <div class="tags">CNN · LSTM · Spatial Clustering</div>
-        </div>
-        <div class="proj">
-          <div class="proj-title">
-            Pedestrian Trajectory &amp; Attractiveness Areas
-            <span class="links"
-              >[<a href="#">code</a>] [<a href="#">paper</a>]</span
-            >
-          </div>
-          <div class="proj-desc">
-            Modeling pedestrian trajectories to identify urban "attractiveness
-            areas" using dwell-time and flow-density signals.
-          </div>
-          <div class="tags">Transformer · FlashAttention · CNN</div>
-        </div>
-      </section>
-
-      <section id="publications" class="reveal">
-        <h2>Publications</h2>
-        <div class="pub">
-          <div class="pub-badge">2026</div>
-          <div>
-            <div class="pub-title">
-              Context-aware vessel trajectory prediction using FlashAttention
-              and maritime spatial features
-            </div>
-            <div class="pub-authors">
-              <strong>Yousef Esmaeili</strong>, Hamid Motieyan, Reza Dezvareh
-            </div>
-            <div class="pub-venue">Ocean Engineering</div>
-            <div class="pub-links">
-              <a
-                href="https://doi.org/10.1016/j.oceaneng.2025.123711"
-                target="_blank"
-                rel="noopener"
-                >DOI</a
-              >
-            </div>
-          </div>
-        </div>
-        <div class="pub">
-          <div class="pub-badge">2025</div>
-          <div>
-            <div class="pub-title">
-              From Paths to Places: Analyzing Pedestrian Trajectories and Built
-              Environment Factors for Walkability and Attractive Area Detection
-            </div>
-            <div class="pub-authors">
-              Hamid Motieyan, <strong>Yousef Esmaeili</strong>
-            </div>
-            <div class="pub-venue">Spatial Information Research</div>
-            <div class="pub-links">
-              <a
-                href="https://doi.org/10.1007/s41324-025-00660-x"
-                target="_blank"
-                rel="noopener"
-                >DOI</a
-              >
-            </div>
-          </div>
-        </div>
-        <div class="pub">
-          <div class="pub-badge">2024</div>
-          <div>
-            <div class="pub-title">
-              Investigating Individual and Mixed of Urban Land Use on Bicycle
-              Transportation using Spatial Computing [In Persian]
-            </div>
-            <div class="pub-authors">
-              <strong>Yousef Esmaeili</strong>, Hamid Motieyan
-            </div>
-            <div class="pub-venue">
-              Scientific-Research Quarterly of Geographical Data (SEPEHR)
-            </div>
-            <div class="pub-links">
-              <a
-                href="https://doi.org/10.22131/sepehr.2024.2032133.3081"
-                target="_blank"
-                rel="noopener"
-                >DOI</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="toolkit" class="reveal">
-        <h2>Toolkit</h2>
-        <div class="toolkit-row">
-          <span class="toolkit-label">AI &amp; ML:</span>Transformer,
-          FlashAttention, CNN, LSTM, GRU, GraphPPO, Reinforcement Learning
-        </div>
-        <div class="toolkit-row">
-          <span class="toolkit-label">GIS &amp; Spatial:</span>QGIS, ArcGIS,
-          PostGIS, GDAL, AIS Data, Spatial Clustering
-        </div>
-        <div class="toolkit-row">
-          <span class="toolkit-label">Programming:</span>Python, PyTorch, SQL,
-          NumPy/Pandas, Geopandas
-        </div>
-      </section>
-
-      <footer>
-        <p>© <span id="year"></span> Yousef Esmaeili</p>
-      </footer>
-    </div>
+      </div>
+    </footer>
 
     <script>
+      // ---- Copyright ----
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      const themeToggle = document.getElementById("themeToggle");
-      themeToggle.addEventListener("click", () => {
+      // ---- Theme toggle ----
+      function setTheme(theme) {
         const root = document.documentElement;
-        const next =
-          root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", next);
-        localStorage.setItem("theme", next);
+        root.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
         const meta = document.getElementById("themeColorMeta");
         if (meta)
-          meta.setAttribute("content", next === "dark" ? "#14181a" : "#ffffff");
+          meta.setAttribute(
+            "content",
+            theme === "dark" ? "#070B10" : "#F8F9F7",
+          );
+        setTimeout(() => {
+          if (window.drawHero) {
+            resizeCanvas();
+            drawHero();
+          }
+        }, 60);
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute("data-theme");
+        setTheme(current === "dark" ? "light" : "dark");
+      }
+
+      document
+        .getElementById("navThemeToggle")
+        .addEventListener("click", toggleTheme);
+
+      // ---- Mobile menu ----
+      const hamburger = document.getElementById("navHamburger");
+      const mobileMenu = document.getElementById("navMobile");
+      hamburger.addEventListener("click", () => {
+        const open = hamburger.classList.toggle("open");
+        mobileMenu.classList.toggle("open");
+        hamburger.setAttribute("aria-expanded", open);
+      });
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("open");
+          mobileMenu.classList.remove("open");
+          hamburger.setAttribute("aria-expanded", "false");
+        });
       });
 
-      // ---- Scroll reveal ----
+      // ---- Social dropdown (click to toggle) ----
+      const dropBtn = document.getElementById("socialDropBtn");
+      const dropContent = document.getElementById("socialDropdownContent");
+      const dropContainer = document.getElementById("socialDropdown");
+
+      dropBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const isOpen = dropContent.classList.contains("open");
+        document
+          .querySelectorAll(".dropdown-content.open")
+          .forEach((el) => el.classList.remove("open"));
+        if (!isOpen) {
+          dropContent.classList.add("open");
+          this.setAttribute("aria-expanded", "true");
+        } else {
+          this.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!dropContainer.contains(e.target)) {
+          dropContent.classList.remove("open");
+          dropBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          dropContent.classList.remove("open");
+          dropBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      // ---- Scroll progress ----
+      const scrollProgress = document.getElementById("scrollProgress");
+      window.addEventListener("scroll", () => {
+        const scrolled =
+          (window.scrollY /
+            (document.documentElement.scrollHeight - window.innerHeight)) *
+          100;
+        scrollProgress.style.width = scrolled + "%";
+      });
+
+      // ---- Nav scroll effect ----
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 20) navbar.classList.add("scrolled");
+        else navbar.classList.remove("scrolled");
+      });
+
+      // ---- Reveal ----
       const revealEls = document.querySelectorAll(".reveal");
       const io = new IntersectionObserver(
         (entries) => {
@@ -866,22 +2675,375 @@
             }
           });
         },
-        { threshold: 0.15 },
+        { threshold: 0.1, rootMargin: "0px 0px -30px 0px" },
       );
       revealEls.forEach((el) => io.observe(el));
 
-      // ---- Cursor glow (mouse users only) ----
+      // ---- Cursor glow ----
       const glow = document.getElementById("glow");
       if (window.matchMedia("(hover: hover)").matches) {
+        let raf;
         window.addEventListener("mousemove", (e) => {
-          glow.style.left = e.clientX + "px";
-          glow.style.top = e.clientY + "px";
-          glow.classList.add("active");
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            glow.style.left = e.clientX + "px";
+            glow.style.top = e.clientY + "px";
+            glow.classList.add("active");
+          });
         });
         window.addEventListener("mouseleave", () =>
           glow.classList.remove("active"),
         );
       }
+
+      // ---- View All Projects ----
+      document
+        .getElementById("viewAllProjects")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          const allProjects = document.querySelectorAll(".project-card");
+          let gridHTML = "";
+          allProjects.forEach((card) => {
+            const clone = card.cloneNode(true);
+            clone.classList.remove(
+              "reveal",
+              "reveal-d1",
+              "reveal-d2",
+              "reveal-d3",
+              "in",
+            );
+            const svg = clone.querySelector("svg");
+            if (svg) {
+              svg.querySelectorAll("animate").forEach((el) => el.remove());
+            }
+            gridHTML += clone.outerHTML;
+          });
+
+          const styles = document.querySelector("style").innerHTML;
+          const theme = document.documentElement.getAttribute("data-theme");
+          const page = `
+        <!DOCTYPE html>
+        <html lang="en" data-theme="${theme}">
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>All Projects · Yousef Esmaeili</title>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+          <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet" />
+          <style>
+            ${styles}
+            body { padding: 40px 24px; background: var(--bg); }
+            .projects-grid { grid-template-columns: repeat(3,1fr); max-width: 1240px; margin: 0 auto; gap: 28px; }
+            .back-link { display: inline-block; margin-bottom: 32px; font-weight: 500; color: var(--accent); cursor: pointer; }
+            .back-link:hover { text-decoration: none; }
+            .back-link .arrow { display: inline-block; transition: transform 0.3s ease; }
+            .back-link:hover .arrow { transform: translateX(-4px); }
+            @media (max-width: 820px) { .projects-grid { grid-template-columns: 1fr 1fr; } }
+            @media (max-width: 540px) { .projects-grid { grid-template-columns: 1fr; } }
+            .page-header { max-width: 1240px; margin: 0 auto 24px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+            .page-header h1 { font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--text); }
+            .page-header .count { font-size: 14px; color: var(--text-muted); }
+          </style>
+        </head>
+        <body>
+          <div class="page-header">
+            <h1>All Projects</h1>
+            <span class="count">${allProjects.length} projects</span>
+          </div>
+          <a class="back-link" onclick="history.back(); return false;"><span class="arrow">←</span> Back</a>
+          <div class="projects-grid">
+            ${gridHTML}
+          </div>
+          <script>
+            document.documentElement.setAttribute('data-theme', '${theme}');
+            document.querySelectorAll('.pc-arrow').forEach(el => el.textContent = '↗');
+          <\/script>
+        </body>
+        </html>
+        `;
+          const blob = new Blob([page], { type: "text/html" });
+          const url = URL.createObjectURL(blob);
+          window.location.href = url;
+        });
+
+      // ---- Accordion: Experience ----
+      function toggleExp(header) {
+        const item = header.closest(".exp-item");
+        if (!item) return;
+        const isOpen = item.classList.contains("open");
+        // close others
+        document.querySelectorAll(".exp-item.open").forEach((el) => {
+          if (el !== item) el.classList.remove("open");
+        });
+        if (isOpen) {
+          item.classList.remove("open");
+        } else {
+          item.classList.add("open");
+        }
+      }
+
+      // ---- Accordion: Publications (expand description) ----
+      function togglePub(row) {
+        const isOpen = row.classList.contains("open");
+        document.querySelectorAll(".pub-row.open").forEach((el) => {
+          if (el !== row) el.classList.remove("open");
+        });
+        if (isOpen) {
+          row.classList.remove("open");
+        } else {
+          row.classList.add("open");
+        }
+      }
+
+      // ===== HERO CANVAS =====
+      const canvas = document.getElementById("heroCanvas");
+      const ctx = canvas.getContext("2d");
+      let w, h;
+      let animId = null;
+      let time = 0;
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        w = rect.width;
+        h = rect.height;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.scale(dpr, dpr);
+      }
+
+      function drawHero() {
+        const W = w,
+          H = h;
+        ctx.clearRect(0, 0, W, H);
+
+        const gridSpacing = Math.min(W, H) / 10;
+        ctx.strokeStyle = "rgba(255,255,255,0.035)";
+        ctx.lineWidth = 0.5;
+        for (let x = gridSpacing; x < W; x += gridSpacing) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, H);
+          ctx.stroke();
+        }
+        for (let y = gridSpacing; y < H; y += gridSpacing) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(W, y);
+          ctx.stroke();
+        }
+
+        const paths = [
+          {
+            start: [W * 0.05, H * 0.85],
+            cp1: [W * 0.25, H * 0.6],
+            cp2: [W * 0.55, H * 0.7],
+            end: [W * 0.85, H * 0.35],
+            color: "#4F8CFF",
+            width: 1.6,
+            opacity: 0.35,
+          },
+          {
+            start: [W * 0.08, H * 0.75],
+            cp1: [W * 0.3, H * 0.9],
+            cp2: [W * 0.6, H * 0.5],
+            end: [W * 0.9, H * 0.55],
+            color: "#14B8A6",
+            width: 1.2,
+            opacity: 0.25,
+          },
+          {
+            start: [W * 0.02, H * 0.95],
+            cp1: [W * 0.2, H * 0.7],
+            cp2: [W * 0.5, H * 0.85],
+            end: [W * 0.92, H * 0.25],
+            color: "#F59E0B",
+            width: 1.0,
+            opacity: 0.2,
+          },
+          {
+            start: [W * 0.12, H * 0.6],
+            cp1: [W * 0.35, H * 0.3],
+            cp2: [W * 0.65, H * 0.45],
+            end: [W * 0.88, H * 0.15],
+            color: "#8B5CF6",
+            width: 0.8,
+            opacity: 0.15,
+          },
+        ];
+
+        paths.forEach((p) => {
+          ctx.beginPath();
+          ctx.moveTo(p.start[0], p.start[1]);
+          ctx.bezierCurveTo(
+            p.cp1[0],
+            p.cp1[1],
+            p.cp2[0],
+            p.cp2[1],
+            p.end[0],
+            p.end[1],
+          );
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = p.opacity;
+          ctx.lineWidth = p.width;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        });
+
+        const nodes = [
+          [W * 0.25, H * 0.6],
+          [W * 0.55, H * 0.7],
+          [W * 0.85, H * 0.35],
+          [W * 0.3, H * 0.9],
+          [W * 0.6, H * 0.5],
+          [W * 0.2, H * 0.7],
+          [W * 0.5, H * 0.85],
+          [W * 0.35, H * 0.3],
+          [W * 0.65, H * 0.45],
+        ];
+        const colors = ["#4F8CFF", "#14B8A6", "#F59E0B", "#8B5CF6"];
+        nodes.forEach((n, i) => {
+          const r = 1.5 + Math.random() * 1.5;
+          ctx.beginPath();
+          ctx.arc(n[0], n[1], r, 0, Math.PI * 2);
+          ctx.fillStyle = colors[i % colors.length];
+          ctx.globalAlpha = 0.15 + Math.random() * 0.2;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        });
+
+        const t = (time % 12000) / 12000;
+        const t1 = (t * 0.8 + 0.1) % 1;
+        const px1 = bezierPoint(
+          paths[0].start,
+          paths[0].cp1,
+          paths[0].cp2,
+          paths[0].end,
+          t1,
+        );
+        ctx.beginPath();
+        ctx.arc(px1[0], px1[1], 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#4F8CFF";
+        ctx.globalAlpha = 0.6;
+        ctx.fill();
+        const grad = ctx.createRadialGradient(
+          px1[0],
+          px1[1],
+          0,
+          px1[0],
+          px1[1],
+          14,
+        );
+        grad.addColorStop(0, "rgba(79,140,255,0.15)");
+        grad.addColorStop(1, "rgba(79,140,255,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(px1[0], px1[1], 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        const t2 = (t * 0.7 + 0.4) % 1;
+        const px2 = bezierPoint(
+          paths[1].start,
+          paths[1].cp1,
+          paths[1].cp2,
+          paths[1].end,
+          t2,
+        );
+        ctx.beginPath();
+        ctx.arc(px2[0], px2[1], 3, 0, Math.PI * 2);
+        ctx.fillStyle = "#14B8A6";
+        ctx.globalAlpha = 0.5;
+        ctx.fill();
+        const grad2 = ctx.createRadialGradient(
+          px2[0],
+          px2[1],
+          0,
+          px2[0],
+          px2[1],
+          12,
+        );
+        grad2.addColorStop(0, "rgba(20,184,166,0.12)");
+        grad2.addColorStop(1, "rgba(20,184,166,0)");
+        ctx.fillStyle = grad2;
+        ctx.beginPath();
+        ctx.arc(px2[0], px2[1], 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        const t3 = (t * 0.9 + 0.7) % 1;
+        const px3 = bezierPoint(
+          paths[2].start,
+          paths[2].cp1,
+          paths[2].cp2,
+          paths[2].end,
+          t3,
+        );
+        ctx.beginPath();
+        ctx.arc(px3[0], px3[1], 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#F59E0B";
+        ctx.globalAlpha = 0.4;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        for (let i = 0; i < 10; i++) {
+          const x =
+            (Math.sin(i * 1.7 + time / 3000) * 0.5 + 0.5) * W * 0.9 + W * 0.05;
+          const y =
+            (Math.cos(i * 2.3 + time / 4000) * 0.5 + 0.5) * H * 0.9 + H * 0.05;
+          ctx.beginPath();
+          ctx.arc(x, y, 0.8 + Math.sin(time / 2000 + i) * 0.4, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255,255,255,0.04)";
+          ctx.fill();
+        }
+      }
+
+      function bezierPoint(p0, p1, p2, p3, t) {
+        const mt = 1 - t;
+        const x =
+          mt * mt * mt * p0[0] +
+          3 * mt * mt * t * p1[0] +
+          3 * mt * t * t * p2[0] +
+          t * t * t * p3[0];
+        const y =
+          mt * mt * mt * p0[1] +
+          3 * mt * mt * t * p1[1] +
+          3 * mt * t * t * p2[1] +
+          t * t * t * p3[1];
+        return [x, y];
+      }
+
+      function animateHero() {
+        time += 16;
+        drawHero();
+        animId = requestAnimationFrame(animateHero);
+      }
+
+      function initCanvas() {
+        resizeCanvas();
+        if (animId) cancelAnimationFrame(animId);
+        animateHero();
+      }
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+      });
+      window.drawHero = drawHero;
+      window.resizeCanvas = resizeCanvas;
+
+      initCanvas();
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          if (animId) cancelAnimationFrame(animId);
+        } else {
+          if (animId) cancelAnimationFrame(animId);
+          animateHero();
+        }
+      });
     </script>
   </body>
 </html>
