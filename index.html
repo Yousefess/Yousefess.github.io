@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yousef Esmaeili · Geospatial Data Scientist</title>
+    <title>Yousef Esmaeili - Geospatial Data Scientist</title>
     <meta
       name="description"
       content="Yousef Esmaeili — Geospatial Data Scientist specializing in trajectory modeling and spatial AI."
@@ -26,981 +26,7 @@
       rel="stylesheet"
     />
 
-    <style>
-      :root {
-        --orange: #e95420;
-        --orange-soft: rgba(233, 84, 32, 0.16);
-        --aubergine: #77216f;
-        --amber: #efb73e;
-        --green: #5fe18c;
-        --radius: 12px;
-        --radius-lg: 16px;
-        --font-ui: "Ubuntu", -apple-system, sans-serif;
-        --font-mono: "Ubuntu Mono", "JetBrains Mono", monospace;
-        --font-serif: "Source Serif 4", Georgia, serif;
-        --ease: cubic-bezier(0.19, 1, 0.22, 1);
-        --topbar-h: 34px;
-        --max-w: 1280px;
-      }
-      html[data-theme="dark"] {
-        --bg: #150812;
-        --bg-panel: #211020;
-        --bg-panel-2: #2a1526;
-        --bg-terminal: #300a24;
-        --topbar: #1b0817;
-        --text: #f3eef3;
-        --text-muted: #b6a6b4;
-        --border: rgba(255, 255, 255, 0.09);
-        --border-strong: rgba(255, 255, 255, 0.16);
-        --shadow: 0 20px 50px -14px rgba(0, 0, 0, 0.65);
-        --term-text: #8ff0a4;
-        --term-prompt: #e95420;
-      }
-      html[data-theme="light"] {
-        --bg: #f2efec;
-        --bg-panel: #ffffff;
-        --bg-panel-2: #f7f4f1;
-        --bg-terminal: #300a24;
-        --topbar: #e7e2dd;
-        --text: #221d22;
-        --text-muted: #6b6469;
-        --border: rgba(20, 10, 20, 0.1);
-        --border-strong: rgba(20, 10, 20, 0.18);
-        --shadow: 0 20px 50px -18px rgba(30, 15, 25, 0.22);
-        --term-text: #8ff0a4;
-        --term-prompt: #ff7a50;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        * {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-      body {
-        background: var(--bg);
-        color: var(--text);
-        font-family: var(--font-ui);
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        padding-top: var(--topbar-h);
-        transition:
-          background 0.35s ease,
-          color 0.35s ease;
-        min-height: 100vh;
-      }
-      a {
-        color: var(--orange);
-        text-decoration: none;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      a:focus-visible,
-      button:focus-visible {
-        outline: 2px solid var(--orange);
-        outline-offset: 3px;
-        border-radius: 4px;
-      }
-      img {
-        display: block;
-        max-width: 100%;
-      }
-      ::selection {
-        background: var(--orange);
-        color: #fff;
-      }
-
-      ::-webkit-scrollbar {
-        width: 9px;
-        height: 9px;
-      }
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--orange);
-        border-radius: 8px;
-        opacity: 0.5;
-      }
-      .scroll-y::-webkit-scrollbar-thumb {
-        background: var(--orange);
-      }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(22px);
-        transition:
-          opacity 0.6s var(--ease),
-          transform 0.6s var(--ease);
-      }
-      .reveal.in {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .reveal-d1 {
-        transition-delay: 0.05s;
-      }
-      .reveal-d2 {
-        transition-delay: 0.1s;
-      }
-      .reveal-d3 {
-        transition-delay: 0.15s;
-      }
-
-      /* ===== GNOME-style top bar ===== */
-      .topbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: var(--topbar-h);
-        z-index: 800;
-        background: var(--topbar);
-        border-bottom: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 14px;
-        font-family: var(--font-mono);
-        font-size: 12px;
-        backdrop-filter: blur(10px);
-      }
-      .topbar-left {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--text);
-      }
-      .topbar-logo {
-        height: 18px;
-        width: auto;
-        flex-shrink: 0;
-      }
-      .topbar-name {
-        font-weight: 700;
-        letter-spacing: 0.02em;
-      }
-      .topbar-center {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        color: var(--text-muted);
-        font-variant-numeric: tabular-nums;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .topbar-right {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .topbar-btn {
-        background: transparent;
-        border: none;
-        color: var(--text-muted);
-        cursor: pointer;
-        width: 24px;
-        height: 24px;
-        border-radius: 6px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition:
-          background 0.15s ease,
-          color 0.15s ease;
-      }
-      .topbar-btn:hover {
-        background: var(--orange-soft);
-        color: var(--orange);
-      }
-      .topbar-btn svg {
-        width: 14px;
-        height: 14px;
-      }
-      .topbar-btn .sun {
-        display: none;
-      }
-      html[data-theme="dark"] .topbar-btn .sun {
-        display: block;
-      }
-      html[data-theme="dark"] .topbar-btn .moon {
-        display: none;
-      }
-      .topbar-cta {
-        font-family: var(--font-ui);
-        font-size: 11px;
-        font-weight: 700;
-        background: var(--orange);
-        color: #fff;
-        padding: 4px 12px;
-        border-radius: 100px;
-        letter-spacing: 0.02em;
-        transition:
-          transform 0.2s var(--ease),
-          box-shadow 0.2s ease;
-      }
-      .topbar-cta:hover {
-        transform: translateY(-1px);
-        text-decoration: none;
-        box-shadow: 0 6px 16px -4px rgba(233, 84, 32, 0.5);
-      }
-      @media (max-width: 720px) {
-        .topbar-center {
-          display: none;
-        }
-      }
-
-      /* ===== Window chrome (Yaru-style) ===== */
-      .win {
-        background: var(--bg-panel);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow);
-        overflow: hidden;
-      }
-      .win-bar {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 14px;
-        background: var(--bg-panel-2);
-        border-bottom: 1px solid var(--border);
-      }
-      .win-dots {
-        display: flex;
-        gap: 6px;
-        flex-shrink: 0;
-      }
-      .win-dots i {
-        width: 11px;
-        height: 11px;
-        border-radius: 50%;
-        display: block;
-      }
-      .win-dots i:nth-child(1) {
-        background: #ec6a5e;
-      }
-      .win-dots i:nth-child(2) {
-        background: var(--amber);
-      }
-      .win-dots i:nth-child(3) {
-        background: var(--green);
-      }
-      .win-title {
-        font-family: var(--font-mono);
-        font-size: 12px;
-        color: var(--text-muted);
-        letter-spacing: 0.01em;
-      }
-      .win-title b {
-        color: var(--text);
-        font-weight: 700;
-      }
-      .win-body {
-        padding: 18px;
-      }
-
-      /* ===== Layout ===== */
-      .shell {
-        max-width: var(--max-w);
-        margin: 0 auto;
-        padding: 24px 24px 60px;
-        display: grid;
-        grid-template-columns: 320px 1fr;
-        gap: 24px;
-        align-items: start;
-      }
-      @media (max-width: 960px) {
-        .shell {
-          grid-template-columns: 1fr;
-          padding: 16px 16px 40px;
-        }
-      }
-
-      /* ---- left column ---- */
-      .sidebar {
-        position: sticky;
-        top: calc(var(--topbar-h) + 16px);
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-      @media (max-width: 960px) {
-        .sidebar {
-          position: static;
-        }
-      }
-
-      .profile-photo {
-        aspect-ratio: 4/5;
-        background: var(--bg-terminal);
-        position: relative;
-        overflow: hidden;
-      }
-      .profile-photo img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .profile-photo .light-img {
-        display: block;
-      }
-      .profile-photo .dark-img {
-        display: none;
-      }
-      html[data-theme="dark"] .profile-photo .light-img {
-        display: none;
-      }
-      html[data-theme="dark"] .profile-photo .dark-img {
-        display: block;
-      }
-      .profile-info {
-        padding: 14px 16px 16px;
-      }
-      .profile-name {
-        font-family: var(--font-serif);
-        font-weight: 700;
-        font-size: 19px;
-        color: var(--text);
-      }
-      .profile-role {
-        font-size: 12.5px;
-        color: var(--orange);
-        font-weight: 500;
-        margin-top: 2px;
-      }
-      .profile-meta {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        margin-top: 10px;
-        font-size: 12.5px;
-        color: var(--text-muted);
-      }
-      .profile-meta .row {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-      }
-      .profile-meta svg {
-        width: 13px;
-        height: 13px;
-        color: var(--orange);
-        flex-shrink: 0;
-      }
-      .status-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--green);
-        display: inline-block;
-        animation: pulse 2s ease-in-out infinite;
-        flex-shrink: 0;
-      }
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.45;
-          transform: scale(0.8);
-        }
-      }
-      .profile-cvbtn {
-        margin: 14px 16px 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        font-size: 12.5px;
-        font-weight: 700;
-        padding: 9px;
-        border-radius: 100px;
-        border: 1px solid var(--orange);
-        color: var(--orange);
-        background: transparent;
-        transition: all 0.25s var(--ease);
-      }
-      .profile-cvbtn:hover {
-        background: var(--orange);
-        color: #fff;
-        text-decoration: none;
-        transform: translateY(-2px);
-      }
-
-      /* terminal about — fixed alignment */
-      .terminal-body {
-        background: var(--bg-terminal);
-        font-family: var(--font-mono);
-        font-size: 12.5px;
-        color: var(--term-text);
-        padding: 16px;
-        line-height: 1.9;
-        max-height: 340px;
-        overflow-y: auto;
-      }
-      .terminal-body .ln {
-        display: flex;
-        align-items: baseline;
-        gap: 6px;
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
-      .terminal-body .ln .prompt {
-        color: var(--term-prompt);
-        font-weight: 700;
-        flex-shrink: 0;
-      }
-      .terminal-body .ln .cmd {
-        color: var(--term-text);
-        word-break: break-word;
-      }
-      .terminal-body .out {
-        color: #d9d0de;
-        display: block;
-        padding-left: 0;
-        margin: 0 0 8px 0;
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
-      .cursor {
-        display: inline-block;
-        width: 7px;
-        height: 14px;
-        background: var(--term-text);
-        vertical-align: middle;
-        animation: blink 1s steps(1) infinite;
-      }
-      @keyframes blink {
-        50% {
-          opacity: 0;
-        }
-      }
-
-      /* stack grouped — items under labels */
-      .stack-group {
-        padding: 14px 16px 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .stack-row {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-      }
-      .stack-row .sg-label {
-        font-weight: 700;
-        font-family: var(--font-mono);
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--orange);
-      }
-      .stack-row .sg-items {
-        color: var(--text-muted);
-        font-family: var(--font-mono);
-        font-size: 11.5px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2px 6px;
-        padding-left: 0;
-      }
-      .stack-row .sg-items span {
-        display: inline-block;
-      }
-      .stack-row .sg-items span::after {
-        content: " · ";
-        color: var(--border);
-      }
-      .stack-row .sg-items span:last-child::after {
-        display: none;
-      }
-
-      /* social dock */
-      .dock {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        padding: 10px;
-        background: var(--bg-panel);
-        border: 1px solid var(--border);
-        border-radius: 100px;
-        box-shadow: var(--shadow);
-      }
-      .dock a {
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--bg-panel-2);
-        color: var(--text-muted);
-        transition: all 0.25s var(--ease);
-      }
-      .dock a:hover {
-        background: var(--orange);
-        color: #fff;
-        transform: translateY(-4px) scale(1.06);
-        text-decoration: none;
-      }
-      .dock a svg {
-        width: 16px;
-        height: 16px;
-      }
-
-      /* ---- right column ---- */
-      .content {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-        min-width: 0;
-      }
-
-      .tabs {
-        position: sticky;
-        top: calc(var(--topbar-h) + 0px);
-        z-index: 120;
-        display: flex;
-        gap: 4px;
-        overflow-x: auto;
-        padding: 8px;
-        background: var(--bg-panel);
-        border: 1px solid var(--border);
-        border-radius: 100px;
-        box-shadow: var(--shadow);
-        scrollbar-width: none;
-        margin-bottom: 24px;
-      }
-      .tabs::-webkit-scrollbar {
-        display: none;
-      }
-      .tab {
-        font-family: var(--font-mono);
-        font-size: 12.5px;
-        font-weight: 500;
-        white-space: nowrap;
-        padding: 7px 15px;
-        border-radius: 100px;
-        color: var(--text-muted);
-        transition: all 0.2s ease;
-        cursor: pointer;
-        background: transparent;
-        border: none;
-      }
-      .tab:hover {
-        color: var(--text);
-        background: var(--bg-panel-2);
-        text-decoration: none;
-      }
-      .tab.active {
-        background: var(--orange);
-        color: #fff;
-      }
-
-      /* SPA sections — hidden by default, shown when active */
-      .section-pane {
-        display: none;
-        animation: fadePane 0.35s var(--ease) both;
-      }
-      .section-pane.active {
-        display: block;
-      }
-      @keyframes fadePane {
-        from {
-          opacity: 0;
-          transform: translateY(12px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .sec-heading {
-        display: flex;
-        align-items: baseline;
-        gap: 10px;
-        margin-bottom: 2px;
-      }
-      .sec-heading h2 {
-        font-family: var(--font-serif);
-        font-size: clamp(1.3rem, 2vw, 1.7rem);
-        font-weight: 700;
-        color: var(--text);
-      }
-      .sec-heading .sec-count {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--text-muted);
-        background: var(--bg-panel-2);
-        border: 1px solid var(--border);
-        padding: 2px 8px;
-        border-radius: 100px;
-      }
-
-      .scroll-area {
-        max-height: 640px;
-        overflow-y: auto;
-        padding-right: 4px;
-      }
-
-      /* projects */
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-      }
-      @media (max-width: 640px) {
-        .projects-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-      .project-card {
-        background: var(--bg-panel-2);
-        transition: all 0.25s var(--ease);
-        border-radius: var(--radius);
-        overflow: hidden;
-        border: 1px solid var(--border);
-      }
-      .project-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow);
-        border-color: var(--orange);
-      }
-      .project-card .pc-visual {
-        aspect-ratio: 16/10;
-        background: var(--bg-terminal);
-        position: relative;
-        overflow: hidden;
-      }
-      .project-card .pc-visual svg {
-        width: 100%;
-        height: 100%;
-        opacity: 0.75;
-        transition:
-          opacity 0.3s ease,
-          transform 0.4s ease;
-      }
-      .project-card:hover .pc-visual svg {
-        opacity: 1;
-        transform: scale(1.03);
-      }
-      .pc-body {
-        padding: 14px 16px 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-      .pc-title {
-        font-family: var(--font-serif);
-        font-size: 15.5px;
-        font-weight: 700;
-        color: var(--text);
-      }
-      .pc-desc {
-        font-size: 12.5px;
-        color: var(--text-muted);
-        line-height: 1.6;
-      }
-      .pc-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 6px;
-        padding-top: 8px;
-        border-top: 1px dashed var(--border);
-      }
-      .pc-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-      }
-      .pc-tags span {
-        font-family: var(--font-mono);
-        font-size: 9px;
-        text-transform: uppercase;
-        color: var(--orange);
-        background: var(--orange-soft);
-        padding: 2px 8px;
-        border-radius: 10px;
-      }
-      .pc-year {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--text-muted);
-      }
-
-      /* accordion rows */
-      .acc-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .acc-item {
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        overflow: hidden;
-        background: var(--bg-panel-2);
-        transition: border-color 0.2s ease;
-      }
-      .acc-item:hover {
-        border-color: var(--orange);
-      }
-      .acc-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 16px;
-        cursor: pointer;
-        user-select: none;
-      }
-      .acc-title {
-        font-weight: 700;
-        font-size: 14px;
-        color: var(--text);
-      }
-      .acc-meta {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-wrap: wrap;
-        font-family: var(--font-mono);
-      }
-      .acc-org {
-        font-size: 12px;
-        color: var(--text-muted);
-      }
-      .acc-date {
-        font-size: 11px;
-        color: var(--orange);
-      }
-      .acc-toggle {
-        font-size: 13px;
-        color: var(--text-muted);
-        transition: transform 0.35s var(--ease);
-        flex-shrink: 0;
-      }
-      .acc-item.open .acc-toggle {
-        transform: rotate(45deg);
-      }
-      .acc-item.open {
-        border-color: var(--orange);
-      }
-      .acc-detail {
-        max-height: 0;
-        overflow: hidden;
-        transition:
-          max-height 0.5s var(--ease),
-          opacity 0.4s ease;
-        opacity: 0;
-        padding: 0 16px;
-      }
-      .acc-item.open .acc-detail {
-        max-height: 320px;
-        opacity: 1;
-        padding: 0 16px 16px;
-      }
-      .acc-detail p {
-        font-size: 13px;
-        color: var(--text-muted);
-        line-height: 1.75;
-        border-top: 1px dashed var(--border);
-        padding-top: 12px;
-      }
-
-      /* publications — با نشانگر باز/بسته */
-      .pub-list {
-        display: flex;
-        flex-direction: column;
-      }
-      .pub-row {
-        display: grid;
-        grid-template-columns: 50px 1fr 70px 28px;
-        gap: 4px 12px;
-        padding: 14px 8px;
-        border-bottom: 1px solid var(--border);
-        cursor: pointer;
-        transition: background 0.15s ease;
-        border-radius: 6px;
-        align-items: start;
-      }
-      .pub-row:hover {
-        background: var(--bg-panel-2);
-      }
-      .pub-year {
-        font-family: var(--font-mono);
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--orange);
-        padding-top: 1px;
-      }
-      .pub-title {
-        font-size: 13.5px;
-        font-weight: 700;
-        color: var(--text);
-        line-height: 1.4;
-      }
-      .pub-authors {
-        font-size: 12px;
-        color: var(--text-muted);
-        margin-top: 2px;
-      }
-      .pub-authors strong {
-        color: var(--text);
-      }
-      .pub-venue {
-        font-size: 12px;
-        font-style: italic;
-        color: var(--text-muted);
-        margin-top: 1px;
-      }
-      .pub-doi {
-        font-size: 11px;
-        font-weight: 700;
-        text-align: right;
-        color: var(--orange);
-        padding-top: 2px;
-      }
-      .pub-doi a {
-        color: var(--orange);
-      }
-      .pub-doi a:hover {
-        text-decoration: underline;
-      }
-      .pub-toggle {
-        font-size: 14px;
-        color: var(--text-muted);
-        transition: transform 0.35s var(--ease);
-        justify-self: end;
-        padding-top: 1px;
-      }
-      .pub-row.open .pub-toggle {
-        transform: rotate(45deg);
-      }
-      .pub-desc {
-        grid-column: 2/-1;
-        max-height: 0;
-        overflow: hidden;
-        transition:
-          max-height 0.45s var(--ease),
-          padding 0.3s ease;
-      }
-      .pub-row.open .pub-desc {
-        max-height: 140px;
-        padding-top: 8px;
-      }
-      .pub-desc p {
-        font-size: 12.5px;
-        color: var(--text-muted);
-        line-height: 1.65;
-        border-top: 1px dashed var(--border);
-        padding-top: 8px;
-      }
-      @media (max-width: 640px) {
-        .pub-row {
-          grid-template-columns: 1fr 28px;
-          gap: 4px 8px;
-        }
-        .pub-year {
-          grid-column: 1;
-          grid-row: 1;
-        }
-        .pub-doi {
-          text-align: left;
-          grid-column: 1;
-          grid-row: 3;
-        }
-        .pub-toggle {
-          grid-column: 2;
-          grid-row: 1;
-          justify-self: end;
-        }
-        .pub-desc {
-          grid-column: 1/-1;
-        }
-      }
-
-      /* simple cards */
-      .simple-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .simple-card {
-        display: flex;
-        gap: 12px;
-        align-items: flex-start;
-        padding: 13px 15px;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        background: var(--bg-panel-2);
-      }
-      .simple-card .ic {
-        font-size: 18px;
-        flex-shrink: 0;
-      }
-      .simple-card .sc-title {
-        font-weight: 700;
-        font-size: 13.5px;
-        color: var(--text);
-      }
-      .simple-card .sc-org {
-        font-family: var(--font-mono);
-        font-size: 11.5px;
-        color: var(--orange);
-        margin-top: 2px;
-      }
-      .simple-card .sc-desc {
-        font-size: 12.5px;
-        color: var(--text-muted);
-        margin-top: 4px;
-        line-height: 1.6;
-      }
-
-      footer.site-footer {
-        background: var(--topbar);
-        border-top: 1px solid var(--border);
-        padding: 22px 24px;
-        margin-top: 8px;
-      }
-      .footer-inner {
-        max-width: var(--max-w);
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 14px;
-        font-family: var(--font-mono);
-        font-size: 12px;
-        color: var(--text-muted);
-      }
-      .footer-inner strong {
-        color: var(--text);
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="topbar">
@@ -1037,7 +63,9 @@
             />
           </svg>
         </button>
-        <a href="mailto:yousefes@stu.nit.ac.ir" class="topbar-cta">Let's work together ↗</a>
+        <a href="mailto:yousefes@stu.nit.ac.ir" class="topbar-cta"
+          >Let's work together ↗</a
+        >
       </div>
     </header>
 
@@ -1095,7 +123,7 @@
           </a>
         </div>
 
-        <!-- about.sh — green commands fixed -->
+        <!-- about.sh -->
         <div class="win">
           <div class="win-bar">
             <span class="win-dots"><i></i><i></i><i></i></span>
@@ -1105,41 +133,29 @@
             <div class="ln">
               <span class="prompt">$</span><span class="cmd"> whoami</span>
             </div>
-            <span class="out"
-              >Geospatial data scientist working on trajectory prediction and
-              spatial AI.</span
-            >
+            <span class="out" style="text-align: justify;">Geospatial Data Scientist specializing in AI-driven trajectory modeling, movement prediction, and spatial intelligence.</span>
 
             <div class="ln">
               <span class="prompt">$</span
               ><span class="cmd"> cat education.log</span>
             </div>
-            <span class="out"
-              >B.Sc. Surveying Engineering → M.Sc. Geospatial Information
-              Science (GIS), Babol Noshirvani University, 2023–2025.</span
-            >
+            <span class="out">B.Sc. Surveying Engineering | 2019–2023</span>
+            <span class="out">M.Sc. GIS | 2023–2025</span>
 
             <div class="ln">
               <span class="prompt">$</span
               ><span class="cmd"> cat focus.txt</span>
             </div>
-            <span class="out"
-              >Predicting how ships, cyclists and pedestrians move through space
-              — LSTM/GRU, Transformers, FlashAttention, CNNs, and GraphPPO for
-              path planning.</span
-            >
+            <span class="out" style="text-align: justify;">Predicting how ships, cyclists and pedestrians move through space</span>
 
             <div class="ln">
               <span class="prompt">$</span><span class="cmd"> status</span>
             </div>
-            <span class="out"
-              >Open to research collaborations, academic opportunities, and
-              geospatial data science roles.<span class="cursor"></span
-            ></span>
+            <span class="out" style="text-align: justify;">Open to research collaborations, academic opportunities, and geospatial data science roles.<span class="cursor"></span></span>
           </div>
         </div>
 
-        <!-- stack.json — grouped with items under labels -->
+        <!-- stack.json -->
         <div class="win">
           <div class="win-bar">
             <span class="win-dots"><i></i><i></i><i></i></span>
@@ -1256,183 +272,41 @@
             <div class="win-body">
               <div class="sec-heading">
                 <h2>Projects</h2>
-                <span class="sec-count">3</span>
               </div>
               <div class="projects-grid">
                 <div class="project-card">
                   <div class="pc-visual">
-                    <svg
-                      viewBox="0 0 400 250"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <rect width="400" height="250" fill="#300A24" />
-                      <path
-                        d="M40 200 Q120 160 180 180 Q240 200 300 140 Q340 100 370 70"
-                        stroke="#E95420"
-                        stroke-width="1.6"
-                        fill="none"
-                        opacity="0.65"
-                      />
-                      <path
-                        d="M60 180 Q140 210 200 160 Q260 110 320 130 Q360 150 380 90"
-                        stroke="#8FF0A4"
-                        stroke-width="1.2"
-                        fill="none"
-                        opacity="0.5"
-                      />
-                      <circle
-                        cx="180"
-                        cy="180"
-                        r="4"
-                        fill="#E95420"
-                        opacity="0.9"
-                      >
-                        <animate
-                          attributeName="cx"
-                          values="180;300;180"
-                          dur="6s"
-                          repeatCount="indefinite"
-                        />
-                        <animate
-                          attributeName="cy"
-                          values="180;140;180"
-                          dur="6s"
-                          repeatCount="indefinite"
-                        />
-                      </circle>
-                    </svg>
+                    <img
+                      src="assets/mazandaran-webgis.webp"
+                      alt="Mazandaran Handicrafts Web-GIS Demo"
+                    />
                   </div>
                   <div class="pc-body">
-                    <div class="pc-title">Vessel Trajectory Prediction</div>
-                    <div class="pc-desc">
-                      Deep sequence models for maritime trajectory prediction
-                      using AIS and ocean environmental data.
+                    <div class="pc-title">Mazandaran Handicrafts Web-GIS</div>
+                    <div class="pc-desc" style="text-align: justify;">
+                      Built an interactive web-GIS platform to map handicraft
+                      producers with city/terrain/road overlays using FastAPI,
+                      Leaflet, and GeoPandas for supply chain optimization.
                     </div>
                     <div class="pc-footer">
                       <div class="pc-tags">
-                        <span>Transformer</span><span>AIS</span
-                        ><span>FlashAttention</span>
+                        <span>leaflet</span><span>fastapi</span
+                        ><span>geopandas</span>
                       </div>
                       <span class="pc-year">2026</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="project-card">
-                  <div class="pc-visual">
-                    <svg
-                      viewBox="0 0 400 250"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <rect width="400" height="250" fill="#300A24" />
-                      <circle
-                        cx="120"
-                        cy="80"
-                        r="18"
-                        fill="#E95420"
-                        opacity="0.2"
-                      />
-                      <circle
-                        cx="250"
-                        cy="140"
-                        r="22"
-                        fill="#8FF0A4"
-                        opacity="0.2"
-                      />
-                      <path
-                        d="M100 200 Q150 160 200 140 Q250 120 300 150 Q340 170 370 140"
-                        stroke="#E95420"
-                        stroke-width="1.2"
-                        fill="none"
-                        opacity="0.45"
-                      />
-                      <circle
-                        cx="100"
-                        cy="200"
-                        r="3.5"
-                        fill="#E95420"
-                        opacity="0.85"
+                      <a
+                        href="https://github.com/Yousefess/MazandaranHandicrafts"
+                        target="_blank"
+                        rel="noopener"
+                        class="pc-link"
+                        aria-label="View on GitHub"
                       >
-                        <animate
-                          attributeName="cx"
-                          values="100;300;100"
-                          dur="8s"
-                          repeatCount="indefinite"
-                        />
-                        <animate
-                          attributeName="cy"
-                          values="200;150;200"
-                          dur="8s"
-                          repeatCount="indefinite"
-                        />
-                      </circle>
-                    </svg>
-                  </div>
-                  <div class="pc-body">
-                    <div class="pc-title">Pedestrian Mobility Analysis</div>
-                    <div class="pc-desc">
-                      Modeling pedestrian trajectories to identify urban
-                      attractiveness areas using dwell-time and flow-density
-                      signals.
-                    </div>
-                    <div class="pc-footer">
-                      <div class="pc-tags">
-                        <span>Transformer</span><span>FlashAttention</span
-                        ><span>CNN</span>
-                      </div>
-                      <span class="pc-year">2025</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="project-card">
-                  <div class="pc-visual">
-                    <svg
-                      viewBox="0 0 400 250"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <rect width="400" height="250" fill="#300A24" />
-                      <g stroke="#E95420" stroke-width="1" opacity="0.35">
-                        <line x1="70" y1="120" x2="150" y2="60" />
-                        <line x1="150" y1="60" x2="230" y2="120" />
-                        <line x1="230" y1="120" x2="310" y2="60" />
-                        <line x1="150" y1="60" x2="310" y2="180" />
-                      </g>
-                      <circle
-                        cx="70"
-                        cy="120"
-                        r="4"
-                        fill="#8FF0A4"
-                        opacity="0.9"
-                      >
-                        <animate
-                          attributeName="cx"
-                          values="70;150;230;310;70"
-                          dur="10s"
-                          repeatCount="indefinite"
-                        />
-                        <animate
-                          attributeName="cy"
-                          values="120;60;120;180;120"
-                          dur="10s"
-                          repeatCount="indefinite"
-                        />
-                      </circle>
-                    </svg>
-                  </div>
-                  <div class="pc-body">
-                    <div class="pc-title">
-                      Transportation Safety Intelligence
-                    </div>
-                    <div class="pc-desc">
-                      Graph-based reinforcement learning for optimal maritime
-                      route planning, balancing efficiency with collision
-                      avoidance.
-                    </div>
-                    <div class="pc-footer">
-                      <div class="pc-tags">
-                        <span>GraphPPO</span><span>CNN</span
-                        ><span>Attention</span>
-                      </div>
-                      <span class="pc-year">2026</span>
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                          <path
+                            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.089-.744.084-.729.084-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                          />
+                        </svg>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -1451,63 +325,149 @@
             <div class="win-body">
               <div class="sec-heading">
                 <h2>Experience</h2>
-                <span class="sec-count">3</span>
               </div>
               <div class="acc-list">
                 <div class="acc-item">
-                  <div class="acc-header" onclick="toggleAcc(this)">
+                  <div class="acc-header">
                     <span class="acc-title"
-                      >Geospatial Data Scientist / Researcher</span
+                      >Researcher - Autonomous Vessel Collision Avoidance</span
                     >
                     <span class="acc-meta">
-                      <span class="acc-org">Organization Name</span>
-                      <span class="acc-date">Present</span>
+                      <span class="acc-org"
+                        >National Elite Foundation (Iran)</span
+                      >
+                      <span class="acc-date">Apr 2026 - Present</span>
                       <span class="acc-toggle">＋</span>
                     </span>
                   </div>
                   <div class="acc-detail">
-                    <p>
-                      Developing trajectory prediction and path planning models
-                      for maritime and urban mobility applications using deep
-                      learning and graph-based reinforcement learning. Working
-                      with AIS data, Transformer architectures, and GraphPPO for
-                      safe and efficient route optimization.
+                    <p style="text-align: justify;">
+                      Developing a hybrid Graph Search and Reinforcement
+                      Learning software for COLREGs-compliant autonomous vessel
+                      route planning. Integrating AIS data, maritime traffic
+                      rules, and real-time environmental conditions into a
+                      unified decision-making framework.
                     </p>
                   </div>
                 </div>
+
                 <div class="acc-item">
-                  <div class="acc-header" onclick="toggleAcc(this)">
-                    <span class="acc-title">Research Assistant</span>
+                  <div class="acc-header">
+                    <span class="acc-title"
+                      >Researcher - Spatial GIS Web Platform for Handicraft
+                      Supply Chain</span
+                    >
                     <span class="acc-meta">
-                      <span class="acc-org">University / Lab Name</span>
-                      <span class="acc-date">2023 – 2024</span>
+                      <span class="acc-org"
+                        >National Elite Foundation (Iran)</span
+                      >
+                      <span class="acc-date">Sep 2025 - Jun 2026</span>
                       <span class="acc-toggle">＋</span>
                     </span>
                   </div>
                   <div class="acc-detail">
-                    <p>
-                      Contributed to research on pedestrian trajectory analysis
-                      and urban attractiveness area detection using spatial
-                      clustering and deep sequence models. Implemented CNN-LSTM
-                      models for trajectory classification and dwell-time
-                      analysis.
+                    <p style="text-align: justify;">
+                      Designed a web-GIS platform mapping handicraft producers
+                      in Mazandaran to optimize supply chain visibility. Built
+                      with FastAPI, Leaflet, and GeoPandas, integrating terrain,
+                      road, and city overlays for logistics and market analysis.
                     </p>
                   </div>
                 </div>
+
                 <div class="acc-item">
-                  <div class="acc-header" onclick="toggleAcc(this)">
-                    <span class="acc-title">GIS Developer (Intern)</span>
+                  <div class="acc-header">
+                    <span class="acc-title"
+                      >Teaching Assistant - Database, Python &amp; GIS</span
+                    >
                     <span class="acc-meta">
-                      <span class="acc-org">Geospatial Solutions Co.</span>
-                      <span class="acc-date">2022</span>
+                      <span class="acc-org">Babol Noshirvani University</span>
+                      <span class="acc-date">Feb 2023 - Jan 2026</span>
                       <span class="acc-toggle">＋</span>
                     </span>
                   </div>
                   <div class="acc-detail">
-                    <p>
-                      Developed web-based GIS dashboards for urban mobility
-                      monitoring using Leaflet and PostGIS. Built ETL pipelines
-                      for real-time GPS data processing and visualization.
+                    <p style="text-align: justify;">
+                      Delivered lab sessions and mentored students in
+                      programming and geospatial analysis across multiple
+                      courses:
+                    </p>
+                    <ul
+                      style="
+                        list-style: none;
+                        padding: 0;
+                        margin-top: 8px;
+                        font-size: 13px;
+                        color: var(--text-muted);
+                        line-height: 1.8;
+                      "
+                    >
+                      <li
+                        style="
+                          padding: 2px 0;
+                          border-bottom: 1px dashed var(--border);
+                        "
+                      >
+                        ✦ GIS Advanced Programming
+                        <span style="color: var(--orange); font-size: 11px"
+                          >(Master Students)</span
+                        >
+                      </li>
+                      <li
+                        style="
+                          padding: 2px 0;
+                          border-bottom: 1px dashed var(--border);
+                        "
+                      >
+                        ✦ Information Technology in Surveying Engineering
+                      </li>
+                      <li
+                        style="
+                          padding: 2px 0;
+                          border-bottom: 1px dashed var(--border);
+                        "
+                      >
+                        ✦ Python
+                      </li>
+                      <li
+                        style="
+                          padding: 2px 0;
+                          border-bottom: 1px dashed var(--border);
+                        "
+                      >
+                        ✦ GIS Operation
+                      </li>
+                      <li
+                        style="
+                          padding: 2px 0;
+                          border-bottom: 1px dashed var(--border);
+                        "
+                      >
+                        ✦ Quantum GIS
+                      </li>
+                      <li style="padding: 2px 0">✦ DataBase</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="acc-item">
+                  <div class="acc-header">
+                    <span class="acc-title"
+                      >Python Teacher - Programming for Children</span
+                    >
+                    <span class="acc-meta">
+                      <span class="acc-org">Yasan Academy</span>
+                      <span class="acc-date">May 2025 – Nov 2025</span>
+                      <span class="acc-toggle">＋</span>
+                    </span>
+                  </div>
+                  <div class="acc-detail">
+                    <p style="text-align: justify;">
+                      Taught foundational Python through project-based examples
+                      for young learners. Designed engaging, hands-on lessons
+                      covering variables, loops, conditionals, functions, and
+                      simple game development to build computational thinking
+                      skills.
                     </p>
                   </div>
                 </div>
@@ -1526,13 +486,13 @@
             <div class="win-body">
               <div class="sec-heading">
                 <h2>Education</h2>
-                <span class="sec-count">2</span>
               </div>
               <div class="acc-list">
                 <div class="acc-item">
-                  <div class="acc-header" onclick="toggleAcc(this)">
+                  <div class="acc-header">
                     <span class="acc-title"
-                      >M.Sc. Geospatial Information Science</span
+                      >M.Sc. Surveying Engineering (Geospatial Information
+                      Science)</span
                     >
                     <span class="acc-meta">
                       <span class="acc-org">Babol Noshirvani University</span>
@@ -1541,27 +501,41 @@
                     </span>
                   </div>
                   <div class="acc-detail">
+                    <p style="margin-bottom: 6px">
+                      <strong style="color: var(--text)">GPA:</strong> 3.88/4
+                    </p>
+                    <p style="margin-bottom: 6px">
+                      <strong style="color: var(--text)">Thesis:</strong>
+                      Spatio-temporal ship trajectory modeling using neural
+                      networks and marine environmental data
+                    </p>
                     <p>
-                      Focused on spatial AI and trajectory modeling — applying
-                      deep sequence models and graph-based reinforcement
-                      learning to maritime and urban mobility data.
+                      <strong style="color: var(--text)">Supervisors:</strong>
+                      Hamid Motieyan, Reza Dezvareh
                     </p>
                   </div>
                 </div>
+
                 <div class="acc-item">
-                  <div class="acc-header" onclick="toggleAcc(this)">
+                  <div class="acc-header">
                     <span class="acc-title">B.Sc. Surveying Engineering</span>
                     <span class="acc-meta">
-                      <span class="acc-org">University Name</span>
-                      <span class="acc-date">2018 – 2022</span>
+                      <span class="acc-org">Babol Noshirvani University</span>
+                      <span class="acc-date">2019 – 2023</span>
                       <span class="acc-toggle">＋</span>
                     </span>
                   </div>
                   <div class="acc-detail">
+                    <p style="margin-bottom: 6px">
+                      <strong style="color: var(--text)">GPA:</strong> 3.24/4
+                    </p>
+                    <p style="margin-bottom: 6px">
+                      <strong style="color: var(--text)">Thesis:</strong>
+                      Examining and modeling the trajectories of moving objects
+                    </p>
                     <p>
-                      Built a foundation in measuring and modeling the physical
-                      world with precision — the starting point that led toward
-                      geospatial data science and GIS.
+                      <strong style="color: var(--text)">Supervisor:</strong>
+                      Hamid Motieyan
                     </p>
                   </div>
                 </div>
@@ -1570,7 +544,7 @@
           </div>
         </section>
 
-        <!-- PUBLICATIONS — with toggle -->
+        <!-- PUBLICATIONS -->
         <section class="section-pane" id="pane-publications">
           <div class="win reveal">
             <div class="win-bar">
@@ -1580,10 +554,9 @@
             <div class="win-body">
               <div class="sec-heading">
                 <h2>Publications</h2>
-                <span class="sec-count">3</span>
               </div>
               <div class="pub-list">
-                <div class="pub-row" onclick="togglePub(this)">
+                <div class="pub-row">
                   <div class="pub-year">2026</div>
                   <div>
                     <div class="pub-title">
@@ -1601,23 +574,36 @@
                       href="https://doi.org/10.1016/j.oceaneng.2025.123711"
                       target="_blank"
                       rel="noopener"
-                      onclick="event.stopPropagation()"
                       >DOI ↗</a
                     >
                   </div>
                   <span class="pub-toggle">＋</span>
                   <div class="pub-desc">
-                    <p>
-                      Introduces a novel approach for vessel trajectory
-                      prediction using FlashAttention to capture long-range
-                      dependencies in AIS data, combined with maritime
-                      environmental features such as wind and current for
-                      improved accuracy.
+                    <p style="text-align: justify;">
+                      This study introduces a novel FlashAttention Transformer
+                      framework for vessel trajectory prediction that integrates
+                      domain-specific features including vessel dynamics,
+                      environmental conditions (wind, waves, currents, ocean
+                      depth), and, for the first time, proximity to fixed
+                      maritime structures such as buoys, platforms, and
+                      navigational aids. The model achieves significant
+                      improvements over state-of-the-art baselines with
+                      <strong>55.9% reduction in ADE</strong>,
+                      <strong>53.6% in FDE</strong>,
+                      <strong>95.2% in MSE</strong>, and
+                      <strong>55.9% in MAE</strong>, representing an average
+                      performance improvement of 65.2%. SHAP analysis identified
+                      current speed and proximity to structures as the most
+                      influential features in trajectory prediction. The work
+                      establishes a new benchmark for real-time maritime
+                      trajectory forecasting, with implications for collision
+                      avoidance and autonomous vessel operations.
                     </p>
                   </div>
                 </div>
-                <div class="pub-row" onclick="togglePub(this)">
-                  <div class="pub-year">2025</div>
+
+                <div class="pub-row">
+                  <div class="pub-year">2026</div>
                   <div>
                     <div class="pub-title">
                       From Paths to Places: Analyzing Pedestrian Trajectories
@@ -1634,21 +620,35 @@
                       href="https://doi.org/10.1007/s41324-025-00660-x"
                       target="_blank"
                       rel="noopener"
-                      onclick="event.stopPropagation()"
                       >DOI ↗</a
                     >
                   </div>
                   <span class="pub-toggle">＋</span>
                   <div class="pub-desc">
-                    <p>
-                      Analyzes pedestrian GPS trajectories to identify urban
-                      attractiveness areas by combining dwell-time patterns,
-                      flow-density, and built environment factors using spatial
-                      clustering and machine learning.
+                    <p style="text-align: justify;">
+                      This study examines walkability patterns using pedestrian
+                      trajectory data from a central region in Tehran, Iran. The
+                      research analyzes relationships between built environment
+                      factors and stopping points using both linear and
+                      non-linear models, revealing that land use-related factors
+                      (entropy, mixed use, accessibility) have more significant
+                      effects at mid-range values. Kernel Density Estimation
+                      (KDE) and detour ratio analysis are applied to detect
+                      attractive areas, identifying that
+                      <strong
+                        >retail stores and eating establishments are strongly
+                        associated with pedestrian attractiveness</strong
+                      >. The study demonstrates that socio-economically
+                      developed neighborhoods with moderate UHI levels, adequate
+                      park coverage, and diverse land uses encourage longer
+                      dwell times. The findings provide actionable guidance for
+                      urban planners to develop balanced, pedestrian-friendly
+                      neighborhoods.
                     </p>
                   </div>
                 </div>
-                <div class="pub-row" onclick="togglePub(this)">
+
+                <div class="pub-row">
                   <div class="pub-year">2024</div>
                   <div>
                     <div class="pub-title">
@@ -1668,20 +668,32 @@
                   </div>
                   <div class="pub-doi">
                     <a
-                      href="https://doi.org/10.22131/sepehr.2024.2032133.3081"
+                      href="https://www.sepehr.org/article_718979.html?lang=en"
                       target="_blank"
                       rel="noopener"
-                      onclick="event.stopPropagation()"
                       >DOI ↗</a
                     >
                   </div>
                   <span class="pub-toggle">＋</span>
                   <div class="pub-desc">
-                    <p>
-                      Investigates the impact of urban land use patterns on
-                      bicycle transportation using spatial computing and GIS
-                      analysis, exploring how mixed-use developments affect
-                      cycling behavior.
+                    <p style="text-align: justify;">
+                      This research investigates the effect of individual and
+                      combined urban land uses on bicycle transportation in
+                      Sari, Iran, using trajectory data from WikiLoc and land
+                      use data from OpenStreetMap. The study analyzes stop
+                      points and detour ratios to identify which land uses most
+                      influence cyclist route deviation. Results show that
+                      <strong
+                        >service and welfare land uses (especially cafes) have
+                        the most significant individual impact on cyclist
+                        deviation (22.7%)</strong
+                      >, while the combined effect of service/welfare and
+                      commercial land uses reaches <strong>73.9%</strong>. The
+                      Tejen River was found to influence <strong>47%</strong> of
+                      route deviations. The study provides valuable insights for
+                      urban planners to design more efficient cyclist-friendly
+                      infrastructure, particularly near service and amenity
+                      locations.
                     </p>
                   </div>
                 </div>
@@ -1690,7 +702,7 @@
           </div>
         </section>
 
-        <!-- HONORS + VOLUNTEERING (combined) -->
+        <!-- HONORS + VOLUNTEERING -->
         <section class="section-pane" id="pane-honors">
           <div class="win reveal">
             <div class="win-bar">
@@ -1700,33 +712,64 @@
             <div class="win-body">
               <div class="sec-heading">
                 <h2>Honors &amp; Awards</h2>
-                <span class="sec-count">2</span>
               </div>
               <div class="simple-list">
                 <div class="simple-card">
                   <span class="ic">🏅</span>
                   <div>
-                    <div class="sc-title">Award / Ranking Title</div>
-                    <div class="sc-org">Awarding Organization · Year</div>
+                    <div class="sc-title">
+                      Rahisho Competition – Optimal Bank Branch Location
+                      Modeling
+                    </div>
+                    <div class="sc-org">National Elite Foundation · 2026</div>
                     <div class="sc-desc">
-                      One-line note on why this award was given.
+                      Data-driven analysis of current bank branch status and
+                      optimal location modeling using AI algorithms and GIS,
+                      with a focus on accessibility in underserved areas.
                     </div>
                   </div>
                 </div>
                 <div class="simple-card">
                   <span class="ic">🎓</span>
                   <div>
-                    <div class="sc-title">Top-ranked M.Sc. Student</div>
+                    <div class="sc-title">
+                      Ranked 1st in M.Sc. Entrance Exam
+                    </div>
                     <div class="sc-org">Babol Noshirvani University · 2025</div>
                     <div class="sc-desc">
-                      Recognized among top-performing students in the Geospatial
-                      Information Science program.
+                      Achieved the highest rank among all applicants in the
+                      Geospatial Information Science M.Sc. program.
+                    </div>
+                  </div>
+                </div>
+                <div class="simple-card">
+                  <span class="ic">📄</span>
+                  <div>
+                    <div class="sc-title">
+                      Best Paper Award – 28th Geomatic Conference
+                    </div>
+                    <div class="sc-org">Iran · 2023</div>
+                    <div class="sc-desc">
+                      Recognized for outstanding research contribution in the
+                      field of geospatial information science and trajectory
+                      analysis.
+                    </div>
+                  </div>
+                </div>
+                <div class="simple-card">
+                  <span class="ic">✨</span>
+                  <div>
+                    <div class="sc-title">Talented Student Admission</div>
+                    <div class="sc-org">Babol Noshirvani University · 2023</div>
+                    <div class="sc-desc">
+                      Granted direct admission from the Talented Student Office
+                      of Babol Noshirvani University for graduate study without
+                      entrance exam.
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Volunteering section (sub-section) -->
               <div
                 class="sec-heading"
                 style="
@@ -1736,17 +779,37 @@
                 "
               >
                 <h2 style="font-size: 1.3rem">Volunteering</h2>
-                <span class="sec-count">1</span>
               </div>
               <div class="simple-list">
                 <div class="simple-card">
-                  <span class="ic">🌍</span>
+                  <span class="ic">📚</span>
                   <div>
-                    <div class="sc-title">Volunteer Role</div>
-                    <div class="sc-org">Organization Name · Year – Year</div>
+                    <div class="sc-title">Python Instructor</div>
+                    <div class="sc-org">
+                      University of Mazandaran · Aug 2026 – Oct 2026
+                    </div>
                     <div class="sc-desc">
-                      Short description of the volunteering activity and its
-                      impact.
+                      Taught Python programming to Statistics and Accounting
+                      students, covering fundamentals of data analysis,
+                      visualization, and scripting for academic and research
+                      purposes.
+                    </div>
+                  </div>
+                </div>
+                <div class="simple-card">
+                  <span class="ic">📝</span>
+                  <div>
+                    <div class="sc-title">
+                      Geomatics Journal – Content Contributor
+                    </div>
+                    <div class="sc-org">
+                      Noshirvani University Surveying Engineering Association ·
+                      2021 – 2023
+                    </div>
+                    <div class="sc-desc">
+                      Collected and curated engaging content for the Geomatics
+                      Journal, covering topics in surveying, GIS, and geospatial
+                      technologies.
                     </div>
                   </div>
                 </div>
@@ -1759,109 +822,11 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span
-          >© <span id="year"></span> <strong>Yousef Esmaeili</strong> · built on
-          Ubuntu</span
-        >
+        <span>© <span id="year"></span> <strong>Yousef Esmaeili</strong></span>
         <span>yousefes@stu.nit.ac.ir</span>
       </div>
     </footer>
 
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      // clock
-      function updateClock() {
-        const d = new Date();
-        const hh = String(d.getHours()).padStart(2, "0");
-        const mm = String(d.getMinutes()).padStart(2, "0");
-        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-        document.getElementById("topClock").textContent =
-          days[d.getDay()] + " " + hh + ":" + mm;
-      }
-      updateClock();
-      setInterval(updateClock, 15000);
-
-      // theme toggle
-      function setTheme(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
-        localStorage.setItem("theme", theme);
-        document
-          .getElementById("themeColorMeta")
-          .setAttribute("content", theme === "dark" ? "#150812" : "#F2EFEC");
-      }
-      document.getElementById("themeToggle").addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme");
-        setTheme(cur === "dark" ? "light" : "dark");
-      });
-
-      // ---- SPA TAB SYSTEM ----
-      const tabs = document.querySelectorAll(".tab");
-      const panes = {
-        work: document.getElementById("pane-work"),
-        experience: document.getElementById("pane-experience"),
-        education: document.getElementById("pane-education"),
-        publications: document.getElementById("pane-publications"),
-        honors: document.getElementById("pane-honors"),
-      };
-
-      function activateTab(targetId) {
-        tabs.forEach((t) =>
-          t.classList.toggle("active", t.dataset.target === targetId),
-        );
-        Object.keys(panes).forEach((key) => {
-          const pane = panes[key];
-          if (key === targetId) {
-            pane.classList.add("active");
-            const revealEl = pane.querySelector(".reveal");
-            if (revealEl && !revealEl.classList.contains("in")) {
-              setTimeout(() => revealEl.classList.add("in"), 50);
-            }
-          } else {
-            pane.classList.remove("active");
-          }
-        });
-      }
-
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const target = tab.dataset.target;
-          if (target) activateTab(target);
-        });
-      });
-
-      // ---- reveal on scroll ----
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("in");
-              io.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
-      );
-      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
-      // ---- accordions ----
-      function toggleAcc(header) {
-        const item = header.closest(".acc-item");
-        item.classList.toggle("open");
-      }
-
-      // ---- publications accordion ----
-      function togglePub(row) {
-        const isOpen = row.classList.contains("open");
-        // close others
-        document.querySelectorAll(".pub-row.open").forEach((el) => {
-          if (el !== row) el.classList.remove("open");
-        });
-        row.classList.toggle("open", !isOpen);
-      }
-
-      // ---- ensure first pane is active ----
-      activateTab("work");
-    </script>
+    <script src="script.js"></script>
   </body>
 </html>
