@@ -1,840 +1,809 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yousef Esmaeili - Geospatial Data Scientist</title>
-    <meta
-      name="description"
-      content="Yousef Esmaeili - Geospatial Data Scientist specializing in trajectory modeling and spatial AI."
-    />
-    <meta name="theme-color" id="themeColorMeta" content="#150812" />
-    <link rel="icon" href="assets/logo.webp" type="image/webp" />
 
-    <script>
-      (function () {
-        const saved = localStorage.getItem("theme");
-        const theme = saved === "light" || saved === "dark" ? saved : "dark";
-        document.documentElement.setAttribute("data-theme", theme);
-      })();
-    </script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Yousef Esmaeili - Geospatial Data Scientist</title>
+  <meta name="description"
+    content="Yousef Esmaeili - Geospatial Data Scientist specializing in trajectory modeling and spatial AI." />
+  <meta name="theme-color" id="themeColorMeta" content="#F2EFEC" />
+  <link rel="icon" href="assets/logo.webp" type="image/webp" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&family=Ubuntu+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const valid = ["light", "dark", "ubuntu"];
+      const theme = valid.includes(saved) ? saved : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="topbar-left">
-        <img src="assets/logo.webp" alt="Logo" class="topbar-logo" />
-        <span class="topbar-name">yousef@geospatial</span>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&family=Outfit:wght@400;500;600;700&family=Ubuntu+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Boot sequence overlay -->
+  <div id="bootOverlay" class="boot-overlay" aria-hidden="true">
+    <div class="boot-lines" id="bootLines"></div>
+  </div>
+
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- command palette -->
+  <div class="cmdk-overlay" id="cmdkOverlay" hidden>
+    <div class="cmdk win" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="win-bar">
+        <span class="win-dots"><i></i><i></i><i></i></span>
+        <span class="win-title">⌘ command palette</span>
       </div>
-      <div class="topbar-center" id="topClock">--:--</div>
-      <div class="topbar-right">
-        <button class="topbar-btn" id="themeToggle" aria-label="Toggle theme">
-          <svg
-            class="moon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
+      <div class="cmdk-body">
+        <input type="text" id="cmdkInput" class="cmdk-input" placeholder="Type a command or search…" autocomplete="off"
+          spellcheck="false" />
+        <div class="cmdk-list" id="cmdkList" role="listbox"></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <img src="assets/logo.webp" alt="Logo" class="topbar-logo" />
+      <span class="topbar-name">yousef@geospatial<span class="topbar-cursor">_</span></span>
+    </div>
+    <div class="topbar-center" id="topClock">--:--</div>
+    <div class="topbar-right">
+      <div class="theme-picker-wrap">
+        <button class="topbar-btn" id="themeToggle" aria-label="Choose theme" aria-haspopup="true"
+          aria-expanded="false">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
-          <svg
-            class="sun"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
             <circle cx="12" cy="12" r="4" />
             <path
-              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-            />
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="ubu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="7.6" />
+            <circle cx="12" cy="3.6" r="1.9" fill="currentColor" stroke="none" />
+            <circle cx="5.2" cy="16.2" r="1.9" fill="currentColor" stroke="none" />
+            <circle cx="18.8" cy="16.2" r="1.9" fill="currentColor" stroke="none" />
           </svg>
         </button>
-        <a href="mailto:yousefes@stu.nit.ac.ir" class="topbar-cta"
-          >Let's work together ↗</a
-        >
+
+        <!-- theme picker: expands inline next to the toggle button -->
+        <div class="theme-pop" id="themePop" role="group" aria-label="Theme picker">
+          <button class="theme-opt" data-theme="light" type="button" aria-label="Light theme">
+            <span class="theme-swatch theme-swatch-light" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#c77a1e" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4.2" />
+                <path
+                  d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" />
+              </svg>
+            </span>
+          </button>
+          <button class="theme-opt" data-theme="dark" type="button" aria-label="Dark theme">
+            <span class="theme-swatch theme-swatch-dark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="#3584e4" stroke="none">
+                <path d="M20.6 15.2A8.6 8.6 0 1 1 8.8 3.4a7 7 0 0 0 11.8 11.8z" />
+              </svg>
+            </span>
+          </button>
+          <button class="theme-opt" data-theme="ubuntu" type="button" aria-label="Ubuntu theme">
+            <span class="theme-swatch theme-swatch-ubuntu" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="#e95420" stroke="none">
+                <circle cx="12" cy="12" r="7.6" />
+                <circle cx="12" cy="3.6" r="1.9" />
+                <circle cx="5.2" cy="16.2" r="1.9" />
+                <circle cx="18.8" cy="16.2" r="1.9" />
+              </svg>
+            </span>
+          </button>
+        </div>
       </div>
-    </header>
+      <button class="cmdk-hint" id="cmdkHint" type="button" aria-label="Open command palette">
+        <kbd>/</kbd>
+      </button>
+      <a href="mailto:yousefes@stu.nit.ac.ir" class="topbar-cta">Let's work together ↗</a>
+    </div>
+  </header>
 
-    <div class="shell">
-      <!-- ================= LEFT: PHOTO + ABOUT ================= -->
-      <aside class="sidebar reveal">
-        <div class="win">
-          <div class="win-bar">
-            <span class="win-dots"><i></i><i></i><i></i></span>
-            <span class="win-title">profile.webp</span>
-          </div>
-          <div class="profile-photo">
-            <img
-              src="assets/yousef2.webp"
-              alt="Yousef Esmaeili"
-              class="light-img"
-            />
-            <img
-              src="assets/yousef1.webp"
-              alt="Yousef Esmaeili"
-              class="dark-img"
-            />
-          </div>
-          <div class="profile-info">
-            <div class="profile-name">Yousef Esmaeili</div>
-            <div class="profile-role">Geospatial Data Scientist</div>
-            <div class="profile-meta">
-              <span class="row">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                Mazandaran, Iran
-              </span>
-              <span class="row"
-                ><span class="status-dot"></span> Available for
-                collaboration</span
-              >
-            </div>
-          </div>
-          <a
-            href="assets/Yousef%20Esmaeili.pdf"
-            target="_blank"
-            rel="noopener"
-            class="profile-cvbtn"
-          >
-            Download CV <span>⬇</span>
-          </a>
+  <div class="shell">
+    <!-- ================= LEFT: PHOTO + ABOUT ================= -->
+    <aside class="sidebar reveal">
+      <div class="win">
+        <div class="win-bar">
+          <span class="win-dots" role="group" aria-label="Window controls">
+            <i class="dot-close" tabindex="0" role="button" aria-label="Close (not really)"></i><i class="dot-min"
+              tabindex="0" role="button" aria-label="Minimize (not really)"></i><i class="dot-max" tabindex="0"
+              role="button" aria-label="Maximize (not really)"></i>
+          </span>
+          <span class="win-title">profile.webp</span>
         </div>
-
-        <!-- about.sh -->
-        <div class="win">
-          <div class="win-bar">
-            <span class="win-dots"><i></i><i></i><i></i></span>
-            <span class="win-title">about.sh - <b>bash</b></span>
+        <div class="profile-photo">
+          <img src="assets/yousef2.webp" alt="Yousef Esmaeili" class="light-img" loading="lazy" />
+          <img src="assets/yousef1.webp" alt="Yousef Esmaeili" class="dark-img" loading="lazy" />
+        </div>
+        <div class="profile-info">
+          <div class="profile-name">Yousef Esmaeili</div>
+          <div class="profile-role">
+            <span id="roleRotator">Geospatial Data Scientist</span><span class="role-cursor">|</span>
           </div>
-          <div class="terminal-body">
-            <div class="ln">
-              <span class="prompt">$</span><span class="cmd"> whoami</span>
-            </div>
-            <span class="out" style="text-align: justify;">Geospatial Data Scientist specializing in AI-driven trajectory modeling, movement prediction, and spatial intelligence.</span>
-
-            <div class="ln">
-              <span class="prompt">$</span
-              ><span class="cmd"> cat education.log</span>
-            </div>
-            <span class="out">B.Sc. Surveying Engineering | 2019–2023</span>
-            <span class="out">M.Sc. GIS | 2023–2025</span>
-
-            <div class="ln">
-              <span class="prompt">$</span
-              ><span class="cmd"> cat focus.txt</span>
-            </div>
-            <span class="out" style="text-align: justify;">Predicting how ships, cyclists and pedestrians move through space</span>
-
-            <div class="ln">
-              <span class="prompt">$</span><span class="cmd"> status</span>
-            </div>
-            <span class="out" style="text-align: justify;">Open to research collaborations, academic opportunities, and geospatial data science roles.<span class="cursor"></span></span>
+          <div class="profile-meta">
+            <span class="row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Mazandaran, Iran
+            </span>
+            <span class="row"><span class="status-dot"></span> Available for
+              collaboration</span>
           </div>
         </div>
+        <a href="assets/Yousef%20Esmaeili.pdf" target="_blank" rel="noopener" class="profile-cvbtn">
+          Download CV <span>⬇</span>
+        </a>
+      </div>
 
-        <!-- stack.json -->
-        <div class="win">
-          <div class="win-bar">
-            <span class="win-dots"><i></i><i></i><i></i></span>
-            <span class="win-title">stack.json</span>
+      <!-- about.sh -->
+      <div class="win">
+        <div class="win-bar">
+          <span class="win-dots"><i></i><i></i><i></i></span>
+          <span class="win-title">about.sh - <b>bash</b></span>
+        </div>
+        <div class="terminal-body">
+          <div class="ln">
+            <span class="prompt">$</span><span class="cmd"> whoami</span>
           </div>
-          <div class="stack-group">
-            <div class="stack-row">
-              <span class="sg-label">Programming &amp; Databases</span>
-              <span class="sg-items"
-                ><span>Python</span><span>SQL</span><span>PostGIS</span
-                ><span>DuckDB</span></span
-              >
-            </div>
-            <div class="stack-row">
-              <span class="sg-label">ML &amp; Web Frameworks</span>
-              <span class="sg-items"
-                ><span>PyTorch</span><span>FastAPI</span
-                ><span>Streamlit</span></span
-              >
-            </div>
-            <div class="stack-row">
-              <span class="sg-label">Geospatial Libraries</span>
-              <span class="sg-items"
-                ><span>GeoPandas</span><span>Shapely</span><span>Rasterio</span
-                ><span>Geemap</span></span
-              >
-            </div>
-            <div class="stack-row">
-              <span class="sg-label">GIS Software</span>
-              <span class="sg-items"
-                ><span>QGIS</span><span>ArcGIS</span
-                ><span>ArcGIS Pro</span></span
-              >
-            </div>
-            <div class="stack-row">
-              <span class="sg-label">Development Tools</span>
-              <span class="sg-items"><span>Docker</span><span>Git</span></span>
-            </div>
+          <span class="out" style="text-align: justify;">Geospatial Data Scientist specializing in AI-driven trajectory modeling, movement prediction, and spatial intelligence.</span>
+
+          <div class="ln">
+            <span class="prompt">$</span><span class="cmd"> cat education.log</span>
+          </div>
+          <span class="out">B.Sc. Surveying Engineering | 2019–2023</span>
+          <span class="out">M.Sc. GIS | 2023–2025</span>
+
+          <div class="ln">
+            <span class="prompt">$</span><span class="cmd"> cat focus.txt</span>
+          </div>
+          <span class="out" style="text-align: justify;">Predicting how ships, cyclists and pedestrians move through space</span>
+
+          <div class="ln">
+            <span class="prompt">$</span><span class="cmd"> status</span>
+          </div>
+          <span class="out" style="text-align: justify;">Open to research collaborations, academic opportunities, and geospatial data science roles.<span class="cursor"></span></span>
+        </div>
+      </div>
+
+      <!-- stack.json -->
+      <div class="win">
+        <div class="win-bar">
+          <span class="win-dots"><i></i><i></i><i></i></span>
+          <span class="win-title">stack.json</span>
+        </div>
+        <div class="stack-group">
+          <div class="stack-row">
+            <span class="sg-label">Programming &amp; Databases</span>
+            <span class="sg-items"><span>Python</span><span>SQL</span><span>PostGIS</span><span>DuckDB</span></span>
+          </div>
+          <div class="stack-row">
+            <span class="sg-label">ML &amp; Web Frameworks</span>
+            <span class="sg-items"><span>PyTorch</span><span>FastAPI</span><span>Streamlit</span></span>
+          </div>
+          <div class="stack-row">
+            <span class="sg-label">Geospatial Libraries</span>
+            <span
+              class="sg-items"><span>GeoPandas</span><span>Shapely</span><span>Rasterio</span><span>Geemap</span></span>
+          </div>
+          <div class="stack-row">
+            <span class="sg-label">GIS Software</span>
+            <span class="sg-items"><span>QGIS</span><span>ArcGIS</span><span>ArcGIS Pro</span></span>
+          </div>
+          <div class="stack-row">
+            <span class="sg-label">Development Tools</span>
+            <span class="sg-items"><span>Docker</span><span>Git</span></span>
           </div>
         </div>
+      </div>
 
-        <nav class="dock" aria-label="Social links">
-          <a
-            href="https://scholar.google.com/citations?user=mWDkFcAAAAAJ&hl=en"
-            target="_blank"
-            rel="noopener"
-            aria-label="Google Scholar"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.024 14.978 9.5 12 9.5c-2.977 0-5.548 1.524-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"
-              />
-            </svg>
-          </a>
-          <a
-            href="https://github.com/Yousefess"
-            target="_blank"
-            rel="noopener"
-            aria-label="GitHub"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.089-.744.084-.729.084-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-              />
-            </svg>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/yousef-esmaeili/"
-            target="_blank"
-            rel="noopener"
-            aria-label="LinkedIn"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.554V9h3.565v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.268V1.729C24 .774 23.2 0 22.222 0h.003z"
-              />
-            </svg>
-          </a>
-          <a href="mailto:yousefes@stu.nit.ac.ir" aria-label="Email">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-              />
-              <polyline points="22,6 12,13 2,6" />
-            </svg>
-          </a>
-        </nav>
-      </aside>
+      <nav class="dock" aria-label="Social links">
+        <a href="https://scholar.google.com/citations?user=mWDkFcAAAAAJ&hl=en" target="_blank" rel="noopener"
+          aria-label="Google Scholar">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.024 14.978 9.5 12 9.5c-2.977 0-5.548 1.524-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" />
+          </svg>
+        </a>
+        <a href="https://github.com/Yousefess" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.089-.744.084-.729.084-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/yousef-esmaeili/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.554V9h3.565v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.268V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+        </a>
+        <a href="mailto:yousefes@stu.nit.ac.ir" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+        </a>
+      </nav>
+    </aside>
 
-      <!-- ================= RIGHT: SPA TABS + PANELS ================= -->
-      <main class="content">
-        <nav class="tabs reveal" id="secTabs" aria-label="Section navigation">
-          <button class="tab active" data-target="work">Projects</button>
-          <button class="tab" data-target="experience">Experience</button>
-          <button class="tab" data-target="education">Education</button>
-          <button class="tab" data-target="publications">Publications</button>
-          <button class="tab" data-target="honors">Honors</button>
-        </nav>
+    <!-- ================= RIGHT: SPA TABS + PANELS ================= -->
+    <main class="content">
+      <nav class="tabs reveal" id="secTabs" aria-label="Section navigation">
+        <button class="tab active" data-target="work">Projects</button>
+        <button class="tab" data-target="experience">Experience</button>
+        <button class="tab" data-target="education">Education</button>
+        <button class="tab" data-target="publications">Publications</button>
+        <button class="tab" data-target="honors">Honors</button>
+        <button class="tab" data-target="courses">Courses</button>
+      </nav>
 
-        <!-- WORK -->
-        <section class="section-pane active" id="pane-work">
-          <div class="win reveal">
-            <div class="win-bar">
-              <span class="win-dots"><i></i><i></i><i></i></span
-              ><span class="win-title">projects/</span>
+      <!-- WORK -->
+      <section class="section-pane active" id="pane-work">
+        <div class="win reveal">
+          <div class="win-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">projects/</span>
+          </div>
+          <div class="win-body">
+            <div class="sec-heading">
+              <h2>Projects</h2>
             </div>
-            <div class="win-body">
-              <div class="sec-heading">
-                <h2>Projects</h2>
-              </div>
-              <div class="projects-grid">
-                <div class="project-card">
-                  <div class="pc-visual">
-                    <img
-                      src="assets/mazandaran-webgis.webp"
-                      alt="Mazandaran Handicrafts Web-GIS Demo"
-                    />
+            <div class="route-strip" aria-hidden="true">
+              <svg viewBox="0 0 600 70" preserveAspectRatio="none">
+                <path id="routePath" class="route-path"
+                  d="M -10,45 C 60,10 120,70 180,35 S 300,0 360,40 S 480,65 540,25 S 620,10 650,40" />
+                <circle r="5" class="route-dot">
+                  <animateMotion dur="7s" repeatCount="indefinite" rotate="auto">
+                    <mpath href="#routePath"></mpath>
+                  </animateMotion>
+                </circle>
+              </svg>
+            </div>
+            <div class="projects-grid">
+              <div class="project-card">
+                <div class="pc-visual">
+                  <img src="assets/mazandaran-webgis.webp" alt="Mazandaran Handicrafts Web-GIS Demo" loading="lazy" />
+                </div>
+                <div class="pc-body">
+                  <div class="pc-title">Mazandaran Handicrafts Web-GIS</div>
+                  <div class="pc-desc" style="text-align: justify;">
+                    Built an interactive web-GIS platform to map handicraft
+                    producers with city/terrain/road overlays using FastAPI,
+                    Leaflet, and GeoPandas for supply chain optimization.
                   </div>
-                  <div class="pc-body">
-                    <div class="pc-title">Mazandaran Handicrafts Web-GIS</div>
-                    <div class="pc-desc" style="text-align: justify;">
-                      Built an interactive web-GIS platform to map handicraft
-                      producers with city/terrain/road overlays using FastAPI,
-                      Leaflet, and GeoPandas for supply chain optimization.
+                  <div class="pc-footer">
+                    <div class="pc-tags">
+                      <span>leaflet</span><span>fastapi</span><span>geopandas</span>
                     </div>
-                    <div class="pc-footer">
-                      <div class="pc-tags">
-                        <span>leaflet</span><span>fastapi</span
-                        ><span>geopandas</span>
-                      </div>
-                      <span class="pc-year">2026</span>
-                      <a
-                        href="https://github.com/Yousefess/MazandaranHandicrafts"
-                        target="_blank"
-                        rel="noopener"
-                        class="pc-link"
-                        aria-label="View on GitHub"
-                      >
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                          <path
-                            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.089-.744.084-.729.084-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                          />
-                        </svg>
-                      </a>
-                    </div>
+                    <span class="pc-year">2026</span>
+                    <a href="https://github.com/Yousefess/MazandaranHandicrafts" target="_blank" rel="noopener"
+                      class="pc-link" aria-label="View on GitHub">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.755-1.333-1.755-1.089-.744.084-.729.084-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- EXPERIENCE -->
-        <section class="section-pane" id="pane-experience">
-          <div class="win reveal">
-            <div class="win-bar">
-              <span class="win-dots"><i></i><i></i><i></i></span
-              ><span class="win-title">experience.log</span>
+      <!-- EXPERIENCE -->
+      <section class="section-pane" id="pane-experience">
+        <div class="win reveal">
+          <div class="win-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">experience.log</span>
+          </div>
+          <div class="win-body">
+            <div class="sec-heading">
+              <h2>Experience</h2>
             </div>
-            <div class="win-body">
-              <div class="sec-heading">
-                <h2>Experience</h2>
+            <div class="acc-list">
+              <div class="acc-item">
+                <div class="acc-header" role="button" tabindex="0" aria-expanded="false">
+                  <span class="acc-title">Researcher - Autonomous Vessel Collision Avoidance</span>
+                  <span class="acc-meta">
+                    <span class="acc-org">National Elite Foundation (Iran)</span>
+                    <span class="acc-date">Apr 2026 - Present</span>
+                    <span class="acc-toggle">＋</span>
+                  </span>
+                </div>
+                <div class="acc-detail">
+                  <p style="text-align: justify;">
+                    Developing a hybrid Graph Search and Reinforcement
+                    Learning software for COLREGs-compliant autonomous vessel
+                    route planning. Integrating AIS data, maritime traffic
+                    rules, and real-time environmental conditions into a
+                    unified decision-making framework.
+                  </p>
+                </div>
               </div>
-              <div class="acc-list">
-                <div class="acc-item">
-                  <div class="acc-header">
-                    <span class="acc-title"
-                      >Researcher - Autonomous Vessel Collision Avoidance</span
-                    >
-                    <span class="acc-meta">
-                      <span class="acc-org"
-                        >National Elite Foundation (Iran)</span
-                      >
-                      <span class="acc-date">Apr 2026 - Present</span>
-                      <span class="acc-toggle">＋</span>
-                    </span>
-                  </div>
-                  <div class="acc-detail">
-                    <p style="text-align: justify;">
-                      Developing a hybrid Graph Search and Reinforcement
-                      Learning software for COLREGs-compliant autonomous vessel
-                      route planning. Integrating AIS data, maritime traffic
-                      rules, and real-time environmental conditions into a
-                      unified decision-making framework.
-                    </p>
-                  </div>
-                </div>
 
-                <div class="acc-item">
-                  <div class="acc-header">
-                    <span class="acc-title"
-                      >Researcher - Spatial GIS Web Platform for Handicraft
-                      Supply Chain</span
-                    >
-                    <span class="acc-meta">
-                      <span class="acc-org"
-                        >National Elite Foundation (Iran)</span
-                      >
-                      <span class="acc-date">Sep 2025 - Jun 2026</span>
-                      <span class="acc-toggle">＋</span>
-                    </span>
-                  </div>
-                  <div class="acc-detail">
-                    <p style="text-align: justify;">
-                      Designed a web-GIS platform mapping handicraft producers
-                      in Mazandaran to optimize supply chain visibility. Built
-                      with FastAPI, Leaflet, and GeoPandas, integrating terrain,
-                      road, and city overlays for logistics and market analysis.
-                    </p>
-                  </div>
+              <div class="acc-item">
+                <div class="acc-header" role="button" tabindex="0" aria-expanded="false">
+                  <span class="acc-title">Researcher - Spatial GIS Web Platform for Handicraft
+                    Supply Chain</span>
+                  <span class="acc-meta">
+                    <span class="acc-org">National Elite Foundation (Iran)</span>
+                    <span class="acc-date">Sep 2025 - Jun 2026</span>
+                    <span class="acc-toggle">＋</span>
+                  </span>
                 </div>
+                <div class="acc-detail">
+                  <p style="text-align: justify;">
+                    Designed a web-GIS platform mapping handicraft producers
+                    in Mazandaran to optimize supply chain visibility. Built
+                    with FastAPI, Leaflet, and GeoPandas, integrating terrain,
+                    road, and city overlays for logistics and market analysis.
+                  </p>
+                </div>
+              </div>
 
-                <div class="acc-item">
-                  <div class="acc-header">
-                    <span class="acc-title"
-                      >Teaching Assistant - Database, Python &amp; GIS</span
-                    >
-                    <span class="acc-meta">
-                      <span class="acc-org">Babol Noshirvani University</span>
-                      <span class="acc-date">Feb 2023 - Jan 2026</span>
-                      <span class="acc-toggle">＋</span>
-                    </span>
-                  </div>
-                  <div class="acc-detail">
-                    <p style="text-align: justify;">
-                      Delivered lab sessions and mentored students in
-                      programming and geospatial analysis across multiple
-                      courses:
-                    </p>
-                    <ul
-                      style="
+              <div class="acc-item">
+                <div class="acc-header" role="button" tabindex="0" aria-expanded="false">
+                  <span class="acc-title">Teaching Assistant - Database, Python &amp; GIS</span>
+                  <span class="acc-meta">
+                    <span class="acc-org">Babol Noshirvani University</span>
+                    <span class="acc-date">Feb 2023 - Jan 2026</span>
+                    <span class="acc-toggle">＋</span>
+                  </span>
+                </div>
+                <div class="acc-detail">
+                  <p style="text-align: justify;">
+                    Delivered lab sessions and mentored students in
+                    programming and geospatial analysis across multiple
+                    courses:
+                  </p>
+                  <ul style="
                         list-style: none;
                         padding: 0;
                         margin-top: 8px;
                         font-size: 13px;
                         color: var(--text-muted);
                         line-height: 1.8;
-                      "
-                    >
-                      <li
-                        style="
+                      ">
+                    <li style="
                           padding: 2px 0;
                           border-bottom: 1px dashed var(--border);
-                        "
-                      >
-                        ✦ GIS Advanced Programming
-                        <span style="color: var(--orange); font-size: 11px"
-                          >(Master Students)</span
-                        >
-                      </li>
-                      <li
-                        style="
+                        ">
+                      ✦ GIS Advanced Programming
+                      <span style="color: var(--orange); font-size: 11px">(Master Students)</span>
+                    </li>
+                    <li style="
                           padding: 2px 0;
                           border-bottom: 1px dashed var(--border);
-                        "
-                      >
-                        ✦ Information Technology in Surveying Engineering
-                      </li>
-                      <li
-                        style="
+                        ">
+                      ✦ Information Technology in Surveying Engineering
+                    </li>
+                    <li style="
                           padding: 2px 0;
                           border-bottom: 1px dashed var(--border);
-                        "
-                      >
-                        ✦ Python
-                      </li>
-                      <li
-                        style="
+                        ">
+                      ✦ Python
+                    </li>
+                    <li style="
                           padding: 2px 0;
                           border-bottom: 1px dashed var(--border);
-                        "
-                      >
-                        ✦ GIS Operation
-                      </li>
-                      <li
-                        style="
+                        ">
+                      ✦ GIS Operation
+                    </li>
+                    <li style="
                           padding: 2px 0;
                           border-bottom: 1px dashed var(--border);
-                        "
-                      >
-                        ✦ Quantum GIS
-                      </li>
-                      <li style="padding: 2px 0">✦ DataBase</li>
-                    </ul>
-                  </div>
+                        ">
+                      ✦ Quantum GIS
+                    </li>
+                    <li style="padding: 2px 0">✦ DataBase</li>
+                  </ul>
                 </div>
+              </div>
 
-                <div class="acc-item">
-                  <div class="acc-header">
-                    <span class="acc-title"
-                      >Python Teacher - Programming for Children</span
-                    >
-                    <span class="acc-meta">
-                      <span class="acc-org">Yasan Academy</span>
-                      <span class="acc-date">May 2025 – Nov 2025</span>
-                      <span class="acc-toggle">＋</span>
-                    </span>
-                  </div>
-                  <div class="acc-detail">
-                    <p style="text-align: justify;">
-                      Taught foundational Python through project-based examples
-                      for young learners. Designed engaging, hands-on lessons
-                      covering variables, loops, conditionals, functions, and
-                      simple game development to build computational thinking
-                      skills.
-                    </p>
-                  </div>
+              <div class="acc-item">
+                <div class="acc-header" role="button" tabindex="0" aria-expanded="false">
+                  <span class="acc-title">Python Teacher - Programming for Children</span>
+                  <span class="acc-meta">
+                    <span class="acc-org">Yasan Academy</span>
+                    <span class="acc-date">May 2025 – Nov 2025</span>
+                    <span class="acc-toggle">＋</span>
+                  </span>
+                </div>
+                <div class="acc-detail">
+                  <p style="text-align: justify;">
+                    Taught foundational Python through project-based examples
+                    for young learners. Designed engaging, hands-on lessons
+                    covering variables, loops, conditionals, functions, and
+                    simple game development to build computational thinking
+                    skills.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- EDUCATION -->
-        <section class="section-pane" id="pane-education">
-          <div class="win reveal">
-            <div class="win-bar">
-              <span class="win-dots"><i></i><i></i><i></i></span
-              ><span class="win-title">education.log</span>
+      <!-- EDUCATION -->
+      <section class="section-pane" id="pane-education">
+        <div class="win reveal">
+          <div class="win-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">education.log</span>
+          </div>
+          <div class="win-body">
+            <div class="sec-heading">
+              <h2>Education</h2>
             </div>
-            <div class="win-body">
-              <div class="sec-heading">
-                <h2>Education</h2>
-              </div>
-              <div class="acc-list">
-                <div class="acc-item">
-                  <div class="acc-header">
-                    <span class="acc-title"
-                      >M.Sc. Surveying Engineering (Geospatial Information
-                      Science)</span
-                    >
-                    <span class="acc-meta">
-                      <span class="acc-org">Babol Noshirvani University</span>
-                      <span class="acc-date">2023 – 2025</span>
-                      <span class="acc-toggle">＋</span>
-                    </span>
-                  </div>
-                  <div class="acc-detail">
-                    <p style="margin-bottom: 6px">
-                      <strong style="color: var(--text)">GPA:</strong> 3.88/4
-                    </p>
-                    <p style="margin-bottom: 6px">
-                      <strong style="color: var(--text)">Thesis:</strong>
-                      Spatio-temporal ship trajectory modeling using neural
-                      networks and marine environmental data
-                    </p>
-                    <p>
-                      <strong style="color: var(--text)">Supervisors:</strong>
-                      Hamid Motieyan, Reza Dezvareh
-                    </p>
-                  </div>
+            <div class="acc-list">
+              <div class="acc-item">
+                <div class="acc-header" role="button" tabindex="0" aria-expanded="false">
+                  <span class="acc-title">M.Sc. Surveying Engineering (Geospatial Information
+                    Science)</span>
+                  <span class="acc-meta">
+                    <span class="acc-org">Babol Noshirvani University</span>
+                    <span class="acc-date">2023 – 2025</span>
+                    <span class="acc-toggle">＋</span>
+                  </span>
                 </div>
+                <div class="acc-detail">
+                  <p style="margin-bottom: 6px">
+                    <strong style="color: var(--text)">GPA:</strong> 3.88/4
+                  </p>
+                  <p style="margin-bottom: 6px">
+                    <strong style="color: var(--text)">Thesis:</strong>
+                    Spatio-temporal ship trajectory modeling using neural
+                    networks and marine environmental data
+                  </p>
+                  <p>
+                    <strong style="color: var(--text)">Supervisors:</strong>
+                    Hamid Motieyan, Reza Dezvareh
+                  </p>
+                </div>
+              </div>
 
-                <div class="acc-item">
-                  <div class="acc-header">
-                    <span class="acc-title">B.Sc. Surveying Engineering</span>
-                    <span class="acc-meta">
-                      <span class="acc-org">Babol Noshirvani University</span>
-                      <span class="acc-date">2019 – 2023</span>
-                      <span class="acc-toggle">＋</span>
-                    </span>
-                  </div>
-                  <div class="acc-detail">
-                    <p style="margin-bottom: 6px">
-                      <strong style="color: var(--text)">GPA:</strong> 3.24/4
-                    </p>
-                    <p style="margin-bottom: 6px">
-                      <strong style="color: var(--text)">Thesis:</strong>
-                      Examining and modeling the trajectories of moving objects
-                    </p>
-                    <p>
-                      <strong style="color: var(--text)">Supervisor:</strong>
-                      Hamid Motieyan
-                    </p>
-                  </div>
+              <div class="acc-item">
+                <div class="acc-header" role="button" tabindex="0" aria-expanded="false">
+                  <span class="acc-title">B.Sc. Surveying Engineering</span>
+                  <span class="acc-meta">
+                    <span class="acc-org">Babol Noshirvani University</span>
+                    <span class="acc-date">2019 – 2023</span>
+                    <span class="acc-toggle">＋</span>
+                  </span>
+                </div>
+                <div class="acc-detail">
+                  <p style="margin-bottom: 6px">
+                    <strong style="color: var(--text)">GPA:</strong> 3.24/4
+                  </p>
+                  <p style="margin-bottom: 6px">
+                    <strong style="color: var(--text)">Thesis:</strong>
+                    Examining and modeling the trajectories of moving objects
+                  </p>
+                  <p>
+                    <strong style="color: var(--text)">Supervisor:</strong>
+                    Hamid Motieyan
+                  </p>
                 </div>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- PUBLICATIONS -->
-        <section class="section-pane" id="pane-publications">
-          <div class="win reveal">
-            <div class="win-bar">
-              <span class="win-dots"><i></i><i></i><i></i></span
-              ><span class="win-title">publications.bib</span>
+      <!-- PUBLICATIONS -->
+      <section class="section-pane" id="pane-publications">
+        <div class="win reveal">
+          <div class="win-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">publications.bib</span>
+          </div>
+          <div class="win-body">
+            <div class="sec-heading">
+              <h2>Publications</h2>
             </div>
-            <div class="win-body">
-              <div class="sec-heading">
-                <h2>Publications</h2>
+            <div class="pub-list">
+              <div class="pub-row" role="button" tabindex="0" aria-expanded="false">
+                <div class="pub-year">2026</div>
+                <div>
+                  <div class="pub-title">
+                    Context-aware vessel trajectory prediction using
+                    FlashAttention and maritime spatial features
+                  </div>
+                  <div class="pub-authors">
+                    <strong>Yousef Esmaeili</strong>, Hamid Motieyan, Reza
+                    Dezvareh
+                  </div>
+                  <div class="pub-venue">Ocean Engineering</div>
+                </div>
+                <div class="pub-doi">
+                  <a href="https://doi.org/10.1016/j.oceaneng.2025.123711" target="_blank" rel="noopener">DOI ↗</a>
+                </div>
+                <span class="pub-toggle">＋</span>
+                <div class="pub-desc">
+                  <p style="text-align: justify;">
+                    This study introduces a novel FlashAttention Transformer
+                    framework for vessel trajectory prediction that integrates
+                    domain-specific features including vessel dynamics,
+                    environmental conditions (wind, waves, currents, ocean
+                    depth), and, for the first time, proximity to fixed
+                    maritime structures such as buoys, platforms, and
+                    navigational aids. The model achieves significant
+                    improvements over state-of-the-art baselines with
+                    <strong>55.9% reduction in ADE</strong>,
+                    <strong>53.6% in FDE</strong>,
+                    <strong>95.2% in MSE</strong>, and
+                    <strong>55.9% in MAE</strong>, representing an average
+                    performance improvement of 65.2%. SHAP analysis identified
+                    current speed and proximity to structures as the most
+                    influential features in trajectory prediction. The work
+                    establishes a new benchmark for real-time maritime
+                    trajectory forecasting, with implications for collision
+                    avoidance and autonomous vessel operations.
+                  </p>
+                </div>
               </div>
-              <div class="pub-list">
-                <div class="pub-row">
-                  <div class="pub-year">2026</div>
-                  <div>
-                    <div class="pub-title">
-                      Context-aware vessel trajectory prediction using
-                      FlashAttention and maritime spatial features
-                    </div>
-                    <div class="pub-authors">
-                      <strong>Yousef Esmaeili</strong>, Hamid Motieyan, Reza
-                      Dezvareh
-                    </div>
-                    <div class="pub-venue">Ocean Engineering</div>
+
+              <div class="pub-row" role="button" tabindex="0" aria-expanded="false">
+                <div class="pub-year">2026</div>
+                <div>
+                  <div class="pub-title">
+                    From Paths to Places: Analyzing Pedestrian Trajectories
+                    and Built Environment Factors for Walkability and
+                    Attractive Area Detection
                   </div>
-                  <div class="pub-doi">
-                    <a
-                      href="https://doi.org/10.1016/j.oceaneng.2025.123711"
-                      target="_blank"
-                      rel="noopener"
-                      >DOI ↗</a
-                    >
+                  <div class="pub-authors">
+                    Hamid Motieyan, <strong>Yousef Esmaeili</strong>
                   </div>
-                  <span class="pub-toggle">＋</span>
-                  <div class="pub-desc">
-                    <p style="text-align: justify;">
-                      This study introduces a novel FlashAttention Transformer
-                      framework for vessel trajectory prediction that integrates
-                      domain-specific features including vessel dynamics,
-                      environmental conditions (wind, waves, currents, ocean
-                      depth), and, for the first time, proximity to fixed
-                      maritime structures such as buoys, platforms, and
-                      navigational aids. The model achieves significant
-                      improvements over state-of-the-art baselines with
-                      <strong>55.9% reduction in ADE</strong>,
-                      <strong>53.6% in FDE</strong>,
-                      <strong>95.2% in MSE</strong>, and
-                      <strong>55.9% in MAE</strong>, representing an average
-                      performance improvement of 65.2%. SHAP analysis identified
-                      current speed and proximity to structures as the most
-                      influential features in trajectory prediction. The work
-                      establishes a new benchmark for real-time maritime
-                      trajectory forecasting, with implications for collision
-                      avoidance and autonomous vessel operations.
-                    </p>
+                  <div class="pub-venue">Spatial Information Research</div>
+                </div>
+                <div class="pub-doi">
+                  <a href="https://doi.org/10.1007/s41324-025-00660-x" target="_blank" rel="noopener">DOI ↗</a>
+                </div>
+                <span class="pub-toggle">＋</span>
+                <div class="pub-desc">
+                  <p style="text-align: justify;">
+                    This study examines walkability patterns using pedestrian
+                    trajectory data from a central region in Tehran, Iran. The
+                    research analyzes relationships between built environment
+                    factors and stopping points using both linear and
+                    non-linear models, revealing that land use-related factors
+                    (entropy, mixed use, accessibility) have more significant
+                    effects at mid-range values. Kernel Density Estimation
+                    (KDE) and detour ratio analysis are applied to detect
+                    attractive areas, identifying that
+                    <strong>retail stores and eating establishments are strongly
+                      associated with pedestrian attractiveness</strong>. The study demonstrates that socio-economically
+                    developed neighborhoods with moderate UHI levels, adequate
+                    park coverage, and diverse land uses encourage longer
+                    dwell times. The findings provide actionable guidance for
+                    urban planners to develop balanced, pedestrian-friendly
+                    neighborhoods.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pub-row" role="button" tabindex="0" aria-expanded="false">
+                <div class="pub-year">2024</div>
+                <div>
+                  <div class="pub-title">
+                    Investigating Individual and Mixed Urban Land Use on
+                    Bicycle Transportation using Spatial Computing
+                    <span style="font-weight: 400; color: var(--text-muted)">[In Persian]</span>
+                  </div>
+                  <div class="pub-authors">
+                    <strong>Yousef Esmaeili</strong>, Hamid Motieyan
+                  </div>
+                  <div class="pub-venue">
+                    Scientific-Research Quarterly of Geographical Data
+                    (SEPEHR)
                   </div>
                 </div>
-
-                <div class="pub-row">
-                  <div class="pub-year">2026</div>
-                  <div>
-                    <div class="pub-title">
-                      From Paths to Places: Analyzing Pedestrian Trajectories
-                      and Built Environment Factors for Walkability and
-                      Attractive Area Detection
-                    </div>
-                    <div class="pub-authors">
-                      Hamid Motieyan, <strong>Yousef Esmaeili</strong>
-                    </div>
-                    <div class="pub-venue">Spatial Information Research</div>
-                  </div>
-                  <div class="pub-doi">
-                    <a
-                      href="https://doi.org/10.1007/s41324-025-00660-x"
-                      target="_blank"
-                      rel="noopener"
-                      >DOI ↗</a
-                    >
-                  </div>
-                  <span class="pub-toggle">＋</span>
-                  <div class="pub-desc">
-                    <p style="text-align: justify;">
-                      This study examines walkability patterns using pedestrian
-                      trajectory data from a central region in Tehran, Iran. The
-                      research analyzes relationships between built environment
-                      factors and stopping points using both linear and
-                      non-linear models, revealing that land use-related factors
-                      (entropy, mixed use, accessibility) have more significant
-                      effects at mid-range values. Kernel Density Estimation
-                      (KDE) and detour ratio analysis are applied to detect
-                      attractive areas, identifying that
-                      <strong
-                        >retail stores and eating establishments are strongly
-                        associated with pedestrian attractiveness</strong
-                      >. The study demonstrates that socio-economically
-                      developed neighborhoods with moderate UHI levels, adequate
-                      park coverage, and diverse land uses encourage longer
-                      dwell times. The findings provide actionable guidance for
-                      urban planners to develop balanced, pedestrian-friendly
-                      neighborhoods.
-                    </p>
-                  </div>
+                <div class="pub-doi">
+                  <a href="https://www.sepehr.org/article_718979.html?lang=en" target="_blank" rel="noopener">DOI ↗</a>
                 </div>
-
-                <div class="pub-row">
-                  <div class="pub-year">2024</div>
-                  <div>
-                    <div class="pub-title">
-                      Investigating Individual and Mixed Urban Land Use on
-                      Bicycle Transportation using Spatial Computing
-                      <span style="font-weight: 400; color: var(--text-muted)"
-                        >[In Persian]</span
-                      >
-                    </div>
-                    <div class="pub-authors">
-                      <strong>Yousef Esmaeili</strong>, Hamid Motieyan
-                    </div>
-                    <div class="pub-venue">
-                      Scientific-Research Quarterly of Geographical Data
-                      (SEPEHR)
-                    </div>
-                  </div>
-                  <div class="pub-doi">
-                    <a
-                      href="https://www.sepehr.org/article_718979.html?lang=en"
-                      target="_blank"
-                      rel="noopener"
-                      >DOI ↗</a
-                    >
-                  </div>
-                  <span class="pub-toggle">＋</span>
-                  <div class="pub-desc">
-                    <p style="text-align: justify;">
-                      This research investigates the effect of individual and
-                      combined urban land uses on bicycle transportation in
-                      Sari, Iran, using trajectory data from WikiLoc and land
-                      use data from OpenStreetMap. The study analyzes stop
-                      points and detour ratios to identify which land uses most
-                      influence cyclist route deviation. Results show that
-                      <strong
-                        >service and welfare land uses (especially cafes) have
-                        the most significant individual impact on cyclist
-                        deviation (22.7%)</strong
-                      >, while the combined effect of service/welfare and
-                      commercial land uses reaches <strong>73.9%</strong>. The
-                      Tejen River was found to influence <strong>47%</strong> of
-                      route deviations. The study provides valuable insights for
-                      urban planners to design more efficient cyclist-friendly
-                      infrastructure, particularly near service and amenity
-                      locations.
-                    </p>
-                  </div>
+                <span class="pub-toggle">＋</span>
+                <div class="pub-desc">
+                  <p style="text-align: justify;">
+                    This research investigates the effect of individual and
+                    combined urban land uses on bicycle transportation in
+                    Sari, Iran, using trajectory data from WikiLoc and land
+                    use data from OpenStreetMap. The study analyzes stop
+                    points and detour ratios to identify which land uses most
+                    influence cyclist route deviation. Results show that
+                    <strong>service and welfare land uses (especially cafes) have
+                      the most significant individual impact on cyclist
+                      deviation (22.7%)</strong>, while the combined effect of service/welfare and
+                    commercial land uses reaches <strong>73.9%</strong>. The
+                    Tejen River was found to influence <strong>47%</strong> of
+                    route deviations. The study provides valuable insights for
+                    urban planners to design more efficient cyclist-friendly
+                    infrastructure, particularly near service and amenity
+                    locations.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- HONORS + VOLUNTEERING -->
-          <section class="section-pane" id="pane-honors">
-            <div class="win reveal">
-              <div class="win-bar">
-                <span class="win-dots"><i></i><i></i><i></i></span
-                ><span class="win-title">honors.md</span>
-              </div>
-              <div class="win-body">
-                <div class="sec-heading">
-                  <h2>Honors &amp; Awards</h2>
-                </div>
-                <div class="simple-list">
-
-                  <!-- 1. Rahisho Competition -->
-                  <div class="simple-card">
-                    <span class="ic">🏅</span>
-                    <div>
-                      <div class="sc-title">
-                        Rahisho Competition 1st rank – Optimal Bank Branch Location Modeling
-                      </div>
-                      <div class="sc-org">National Elite Foundation · 2026</div>
-                      <div class="sc-desc" style="text-align: justify;">
-                        Data-driven analysis of current bank branch status and optimal
-                        location modeling using AI algorithms and GIS, with a focus on
-                        accessibility in underserved areas.
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- 2. Top-Ranked M.Sc. Student (modified) -->
-                  <div class="simple-card">
-                    <span class="ic">🎓</span>
-                    <div>
-                      <div class="sc-title">
-                        1st Rank M.Sc. Student in GIS
-                      </div>
-                      <div class="sc-org">Babol Noshirvani University · 2025</div>
-                      <div class="sc-desc" style="text-align: justify;">
-                        Achieved the highest rank among all admitted students in the
-                        Geospatial Information Science M.Sc. program.
-                      </div>
-                    </div>
-                  </div>
-                  <!-- 4. Best Thesis Award (new) -->
-                  <div class="simple-card">
-                    <span class="ic">📘</span>
-                    <div>
-                      <div class="sc-title">
-                        Best Thesis Award – Faculty of Civil Engineering
-                      </div>
-                      <div class="sc-org">Babol Noshirvani University · 2025</div>
-                      <div class="sc-desc" style="text-align: justify;">
-                        Recognized for outstanding M.Sc. thesis research on vessel
-                        trajectory modeling using deep learning approaches.
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- 3. Best Paper Award -->
-                  <div class="simple-card">
-                    <span class="ic">📄</span>
-                    <div>
-                      <div class="sc-title">
-                        Best Paper Award – 28th Geomatic Conference
-                      </div>
-                      <div class="sc-org">Iran · 2023</div>
-                      <div class="sc-desc" style="text-align: justify;">
-                        Recognized for outstanding research contribution in the field of
-                        geospatial information science and trajectory analysis.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-            </div>
+      <!-- HONORS + VOLUNTEERING -->
+      <section class="section-pane" id="pane-honors">
+        <div class="win reveal">
+          <div class="win-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">honors.md</span>
           </div>
+          <div class="win-body">
+            <div class="sec-heading">
+              <h2>Honors &amp; Awards</h2>
+            </div>
+            <div class="simple-list">
+              <!-- 1. Rahisho Competition -->
+              <div class="simple-card">
+                <span class="ic">🏅</span>
+                <div>
+                  <div class="sc-title">
+                    Rahisho Competition 1st rank – Optimal Bank Branch Location Modeling
+                  </div>
+                  <div class="sc-org">National Elite Foundation · 2026</div>
+                  <div class="sc-desc" style="text-align: justify;">
+                    Data-driven analysis of current bank branch status and optimal
+                    location modeling using AI algorithms and GIS, with a focus on
+                    accessibility in underserved areas.
+                  </div>
+                </div>
+              </div>
 
-              <div
-                class="sec-heading"
-                style="
+              <!-- 2. Top-Ranked M.Sc. Student -->
+              <div class="simple-card">
+                <span class="ic">🎓</span>
+                <div>
+                  <div class="sc-title">1st Rank M.Sc. Student in GIS</div>
+                  <div class="sc-org">Babol Noshirvani University · 2025</div>
+                  <div class="sc-desc" style="text-align: justify;">
+                    Achieved the highest rank among all admitted students in the
+                    Geospatial Information Science M.Sc. program.
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Best Thesis Award -->
+              <div class="simple-card">
+                <span class="ic">📘</span>
+                <div>
+                  <div class="sc-title">
+                    Best Thesis Award – Faculty of Civil Engineering
+                  </div>
+                  <div class="sc-org">Babol Noshirvani University · 2025</div>
+                  <div class="sc-desc" style="text-align: justify;">
+                    Recognized for outstanding M.Sc. thesis research on vessel
+                    trajectory modeling using deep learning approaches.
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Best Paper Award -->
+              <div class="simple-card">
+                <span class="ic">📄</span>
+                <div>
+                  <div class="sc-title">
+                    Best Paper Award – 28th Geomatic Conference
+                  </div>
+                  <div class="sc-org">Iran · 2023</div>
+                  <div class="sc-desc" style="text-align: justify;">
+                    Recognized for outstanding research contribution in the field of
+                    geospatial information science and trajectory analysis.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sec-heading" style="
                   margin-top: 32px;
                   border-top: 1px solid var(--border);
                   padding-top: 24px;
-                "
-              >
-                <h2 style="font-size: 1.3rem">Volunteering</h2>
-              </div>
-              <div class="simple-list">
-                <div class="simple-card">
-                  <span class="ic">📚</span>
-                  <div>
-                    <div class="sc-title">Python Instructor</div>
-                    <div class="sc-org">
-                      University of Mazandaran · Aug 2026 – Oct 2026
-                    </div>
-                    <div class="sc-desc"style="text-align: justify;">
-                      Taught Python programming to Statistics and Accounting
-                      students, covering fundamentals of data analysis,
-                      visualization, and scripting for academic and research
-                      purposes.
-                    </div>
+                ">
+              <h2 style="font-size: 1.3rem">Volunteering</h2>
+            </div>
+            <div class="simple-list">
+              <div class="simple-card">
+                <span class="ic">📚</span>
+                <div>
+                  <div class="sc-title">Python Instructor</div>
+                  <div class="sc-org">
+                    University of Mazandaran · Aug 2026 – Oct 2026
+                  </div>
+                  <div class="sc-desc" style="text-align: justify;">
+                    Taught Python programming to Statistics and Accounting
+                    students, covering fundamentals of data analysis,
+                    visualization, and scripting for academic and research
+                    purposes.
                   </div>
                 </div>
-                <div class="simple-card">
-                  <span class="ic">📝</span>
-                  <div>
-                    <div class="sc-title">
-                      Geomatics Journal – Content Contributor
-                    </div>
-                    <div class="sc-org">
-                      Noshirvani University Surveying Engineering Association ·
-                      2021 – 2023
-                    </div>
-                    <div class="sc-desc"style="text-align: justify;">
-                      Collected and curated engaging content for the Geomatics
-                      Journal, covering topics in surveying, GIS, and geospatial
-                      technologies.
-                    </div>
+              </div>
+              <div class="simple-card">
+                <span class="ic">📝</span>
+                <div>
+                  <div class="sc-title">
+                    Geomatics Journal – Content Contributor
+                  </div>
+                  <div class="sc-org">
+                    Noshirvani University Surveying Engineering Association ·
+                    2021 – 2023
+                  </div>
+                  <div class="sc-desc" style="text-align: justify;">
+                    Collected and curated engaging content for the Geomatics
+                    Journal, covering topics in surveying, GIS, and geospatial
+                    technologies.
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
+
+      <!-- COURSES -->
+      <section class="section-pane" id="pane-courses">
+        <div class="win reveal">
+          <div class="win-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">courses.md</span>
+          </div>
+          <div class="win-body">
+            <div class="sec-heading">
+              <h2>Courses</h2>
+            </div>
+            <div class="simple-list">
+              <div class="simple-card">
+                <span class="ic">🐍</span>
+                <div>
+                  <div class="sc-title">
+                    <a href="https://yousefess.github.io/spatial-python-course/" target="_blank" rel="noopener">Spatial
+                      Python Course ↗</a>
+                  </div>
+                  <div class="sc-org">Free &amp; Open</div>
+                  <div class="sc-desc" style="text-align: justify;">
+                    A free, hands-on course on using Python for geospatial
+                    data science, covering GeoPandas, spatial analysis,
+                    and practical workflows for working with spatial data,
+                    built for students and researchers getting started with
+                    GIS programming.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> <strong>Yousef Esmaeili</strong></span>
+      <span>yousefes@stu.nit.ac.ir</span>
     </div>
+  </footer>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <span>© <span id="year"></span> <strong>Yousef Esmaeili</strong></span>
-        <span>yousefes@stu.nit.ac.ir</span>
-      </div>
-    </footer>
+  <script src="script.js"></script>
+</body>
 
-    <script src="script.js"></script>
-  </body>
 </html>
